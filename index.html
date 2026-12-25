@@ -60,22 +60,44 @@ button.card:active{transform:translateY(-4px)}
 .code{font-size:clamp(56px,20vw,96px);font-weight:900;letter-spacing:.06em;line-height:1;padding-top:.1em}
 .who{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:18px;font-weight:800}
 .av{width:42px;height:42px;flex:none;border-radius:50%;border:3px solid var(--ink)}
+/* your hand, like you're holding it */
+.table{padding-bottom:236px}
+.mine{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:5;width:min(100vw,760px);height:186px;pointer-events:none;touch-action:none;container-type:inline-size;-webkit-user-select:none;user-select:none}
+.mine .card{--w:112px;--sp:min(58px,calc((100cqw - 146px)/var(--n)));position:absolute;left:calc(50% - 56px + var(--o)*var(--sp));top:26px;transform:translateY(var(--y)) rotate(var(--r));transform-origin:50% 100%;pointer-events:auto;touch-action:none;transition:transform .13s}
+.mine .card.lift,button.card.lift:active{transform:translateY(calc(var(--y) - 46px)) rotate(var(--r)) scale(1.16);z-index:99!important}
+@media(hover:hover){.mine .card:hover{transform:translateY(calc(var(--y) - 30px)) rotate(var(--r)) scale(1.08);z-index:98!important}}
+.mine.dim .card .face{filter:saturate(.7) brightness(.9)}
+.mine .fresh{animation:draw .65s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes draw{from{transform:translateY(-330px) rotate(0) scale(.7)}}
+.grab{padding:0;border:0;background:none;box-shadow:none;min-height:0;border-radius:9px;display:block;margin:0 auto}
+.deck .card{box-shadow:0 0 0 2px var(--ink),3px 4px 0 1px #fff,3px 4px 0 3px var(--ink),6px 8px 0 1px #fff,6px 8px 0 3px var(--ink)}
+.deck.go .card{animation:nudge 1.1s ease-in-out infinite;box-shadow:0 0 0 2px var(--ink),0 0 0 8px var(--y),0 0 0 11px var(--ink)}.deck.go b{padding-top:7px}
+@keyframes nudge{50%{transform:translateY(-8px) rotate(-2deg)}}
 /* voice */
 .voice{margin:12px 0}.voice button{display:inline-flex;align-items:center;gap:7px}.mic{width:19px;height:19px;flex:none;margin-top:-3px}.ct .mic{width:15px;height:15px;vertical-align:-1px;margin:0}
 .talk .av{box-shadow:0 0 0 5px #18c964}
-/* game */
-.pls{display:flex;gap:10px;overflow-x:auto;padding:4px 16px 12px;margin:0 -16px;scrollbar-width:none}
-.pl{flex:none;width:158px;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:8px 9px}
-.pl.on{background:var(--y);box-shadow:0 5px 0 var(--ink)}
-.pl .av{width:36px;height:36px}.pl .nm{font-weight:900;font-size:17px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-top:3px}.pl .ct{font-size:14px;line-height:1.15}
+.id.tap{cursor:pointer;border-radius:12px;outline:3px dashed var(--ink);outline-offset:3px}
+/* game: one table, everybody around it */
+.top{margin-bottom:10px;flex-wrap:nowrap;gap:8px}.rc{font-size:19px;letter-spacing:.05em}.vm{flex-wrap:nowrap;gap:6px}.top .s{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.felt{background:var(--bg2);border:4px solid var(--ink);border-radius:46px;padding:12px 10px;box-shadow:inset 0 0 0 5px #48d8f2,0 6px 0 var(--ink)}
+.seats{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:8px}
+.pl{flex:0 1 calc(33.33% - 6px);max-width:230px;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:7px 7px 6px}
+.s1 .pl,.s2 .pl,.s4 .pl{flex-basis:calc(50% - 4px)}
+@media(min-width:620px){.seats .pl{flex-basis:calc(25% - 6px)}}
+.pl.on{background:var(--y);box-shadow:0 0 0 4px #fff,0 0 0 7px var(--ink)}
+.pl .id{display:flex;align-items:center;gap:6px}
+.pl .av{width:32px;height:32px}.pl .nm{font-weight:900;font-size:15px;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-top:3px}.pl .ct{font-size:13px;line-height:1.1}.pl .miss{margin-top:4px;font-weight:900;color:#a3021e}
+.front{display:flex;flex-direction:column;gap:4px;margin-top:6px}.tc{display:flex;align-items:center;gap:5px;width:100%;min-height:30px;padding:0 5px 0 0;border:2px solid var(--ink);border-radius:9px;background:var(--c);color:#fff;box-shadow:none;overflow:hidden;text-align:left;font-size:13px;line-height:.95;font-weight:800;letter-spacing:-.01em}.tc svg{width:30px;height:28px;flex:none;background:var(--d)}.tc span{padding:3px 0 1px;overflow-wrap:break-word}@media(max-width:619px){.s3 .tc,.s5 .tc,.s6 .tc,.s7 .tc{padding:0 5px;letter-spacing:-.03em}.s3 .tc svg,.s5 .tc svg,.s6 .tc svg,.s7 .tc svg{display:none}}
+.pl .s{margin-top:7px;width:100%;min-height:44px;padding:6px 4px 4px}
+.pl.self{max-width:none;margin:10px auto 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;width:fit-content;border-radius:18px;padding:6px 12px 5px}.pl.self .front{margin-top:0;flex-flow:row wrap}.pl.self .tc{width:auto}.pl.self .miss{margin:0}
+.felt .piles{justify-content:center;gap:34px;margin-top:13px}.felt .pile .card,.felt .none{--w:68px}.felt .none{width:68px}.felt .pile b{font-size:21px}
 .chips{display:flex;flex-wrap:wrap;gap:4px}
 .chip{border:2px solid var(--ink);border-radius:9px;background:var(--c);color:#fff;font-size:13px;font-weight:800;line-height:1.05;padding:6px 7px 4px;min-height:0;box-shadow:none;text-align:left}
-.chip.y{color:var(--ink)}.pl .chips{margin-top:7px}.pl .s{margin-top:7px;width:100%}
-.mid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;margin-top:4px}
-.piles{display:flex;gap:12px}.pile{text-align:center;font-size:14px;line-height:1.2}.pile .card{--w:78px;margin:0 auto 9px}.pile b{display:block;font-size:26px;font-weight:900;line-height:1}
-.none{width:78px;aspect-ratio:5/7;border:3px dashed var(--ink);border-radius:8px;opacity:.45;margin:0 auto 9px}
-.say h2{font-size:30px;padding-top:4px}.say p{margin-top:5px}.say .row{margin-top:12px}
-@media(max-width:560px){.mid{grid-template-columns:minmax(0,1fr)}.piles{justify-content:center;gap:26px;grid-row:1}.mid.act .piles{display:none}}
+.chip.y{color:var(--ink)}.say{margin:0 0 14px;padding:12px 14px 10px}
+.piles{display:flex;gap:12px}.pile{text-align:center;font-size:14px;line-height:1.2}.pile .card{--w:76px;margin:0 auto 10px}.pile b{display:block;font-size:26px;font-weight:900;line-height:1}
+
+.none{width:76px;aspect-ratio:5/7;border:3px dashed var(--ink);border-radius:8px;opacity:.45;margin:0 auto 10px}
+.say h2{font-size:25px;padding-top:3px}.say p{margin-top:3px;line-height:1.25}.say .row{margin-top:9px}
 .hand{display:flex;gap:9px;overflow-x:auto;padding:12px 16px 16px;margin:0 -16px;scroll-snap-type:x proximity}
 .hand .card{scroll-snap-align:center}.big .card,.card.xx{--w:min(290px,74vw)}
 .play .card{--w:112px}
@@ -89,12 +111,16 @@ summary{cursor:pointer;font-weight:900;font-size:18px;min-height:30px}
 .sheet{width:100%;max-width:520px}.sheet .card.xx{margin:0 auto 14px}
 .sheet h3{font-size:24px}
 .pop{position:fixed;inset:0;z-index:12;background:rgba(255,111,26,.93);display:grid;place-items:center;text-align:center;padding:16px;border:0;box-shadow:none;border-radius:0;width:100%}
-.pop .card{--w:min(270px,68vw);margin:16px auto 0;animation:slam .35s cubic-bezier(.2,1.5,.4,1)}
+.pop .card{--w:min(270px,64vw);margin:14px auto 18px}.pop .slam{animation:slam .35s cubic-bezier(.2,1.5,.4,1)}.pop p{font-size:18px;font-weight:800}.pop .row{justify-content:center;margin-top:12px}.pop .bar{width:200px;margin:16px auto 0}
+/* a card being played, over the table but not over your hand */
+.pop.play{background:color-mix(in srgb,var(--pc) 94%,transparent);z-index:4;inset:0 0 168px;overflow-y:auto;padding:10px 14px}.pop.play h2{font-size:clamp(24px,7.4vw,40px)}.pop.play .card{--w:min(176px,45vw,24vh);margin:12px auto}.pop.play .box{padding:12px 14px;box-shadow:0 4px 0 var(--ink);color:var(--ink);max-width:460px;margin:0 auto}.pop.play .box p{margin:0;font-size:16px}.pop.play .opts,.pop.play .chips{justify-content:center}.pop.play .chips{margin-bottom:8px}.pop.play>div>p{color:#fff;margin-bottom:8px}
+.pop.play .bar{width:auto;margin:10px 0 0}.duel{display:flex;align-items:center;justify-content:center;gap:10px;color:#fff;margin-bottom:8px}.duel .av{width:54px;height:54px;border-width:4px}.arr{width:58px;height:24px}
+#fly{position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden}#fly>div{position:absolute;left:0;top:0}#fly .card{--w:56px}
 .pop h2{font-size:clamp(30px,9vw,46px);color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill}
 @keyframes slam{from{transform:scale(1.7) rotate(-14deg);opacity:0}}
 .curtain{position:fixed;inset:0;z-index:15;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:20px}
 .curtain .av{width:130px;height:130px;border-width:6px}.curtain h2{font-size:44px}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:30;width:max-content;max-width:92vw;background:var(--ink);color:#fff;font-weight:800;font-size:17px;line-height:1.25;border:3px solid #fff;padding:13px 18px 10px;border-radius:16px;text-align:center}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:30;width:max-content;max-width:92vw;background:var(--ink);color:#fff;font-weight:800;font-size:17px;line-height:1.25;border:3px solid #fff;padding:13px 18px 10px;border-radius:16px;text-align:center}
 .toast.er{background:var(--r)}
 .winner{text-align:center}.winner h2{font-size:clamp(38px,11vw,72px)}.winner .card{--w:170px;margin:0 auto 16px}
 input[type=range]{padding:0;accent-color:var(--ink);border:0;background:none}
@@ -169,14 +195,15 @@ perdiste:{f:'evt',q:2,es:['Te perdiste','Pierdes un turno y das una carta al jug
 picadura:{f:'evt',q:2,es:['Te picó un mosquito','En plena selva de Costa Rica. Te enfermas y pierdes un turno.'],en:['Mosquito Bite','Deep in the Costa Rican jungle. You get sick and miss a turn.']},
 radiacion:{f:'evt',q:1,es:['Radiación','Terminas en el hospital por un turno, y te llevas a alguien contigo.'],en:['Radiation','You end up in the hospital for a turn, and you take someone with you.']},
 veneno:{f:'evt',q:1,es:['Veneno de la verdad','Si tienes el diamante, enséñalo.'],en:['Truth Serum','If you have the diamond, show it.']},
-cambio2:{f:'evt',glob:1,q:2,es:['Todos a la izquierda','Todos le dan sus cartas al jugador de su izquierda.'],en:['Pass It Left','Everyone hands their cards to the player on their left.']},
+navidad:{f:'evt',glob:1,q:1,es:['Es Navidad','Todos le regalan una carta al de su izquierda. Si tienes el diamante, tienes que regalar ese.'],en:["It's Christmas",'Everyone gives a card to the player on their left. If you have the diamond, you have to give that one.']},
+cambio2:{f:'evt',glob:1,q:1,es:['Todos a la izquierda','Todos le dan sus cartas al jugador de su izquierda.'],en:['Pass It Left','Everyone hands their cards to the player on their left.']},
 impuestos:{f:'evt',glob:1,q:1,es:['Impuestos','Todos tiran todas sus cartas y comen 4.'],en:['Taxes','Everyone throws out all their cards and draws 4.']},
 /* red: No */
-no1:{f:'no',q:2,size:1,es:['No','Un No supermini. Solo le gana a otro supermini.'],en:['No','A super mini tiny No. It only beats another tiny one.']},
-no2:{f:'no',q:2,size:2,es:['No','Cancela una carta. Le gana a un No igual o más chico.'],en:['No','Cancels a card. Beats a No the same size or smaller.']},
-no3:{f:'no',q:2,size:3,es:['No','Cancela una carta. Le gana a un No igual o más chico.'],en:['No','Cancels a card. Beats a No the same size or smaller.']},
-no4:{f:'no',q:2,size:4,es:['No','Cancela una carta. Le gana a un No igual o más chico.'],en:['No','Cancels a card. Beats a No the same size or smaller.']},
-no5:{f:'no',q:2,size:5,es:['No','Un No supergrande. Le gana a todos los demás No.'],en:['No','A super big No. Beats all the other sizes.']},
+no1:{f:'no',q:2,size:1,es:['No chiquitito','Un No supermini. Solo le gana a otro supermini.'],en:['Tiniest No','A super mini tiny No. It only beats another tiny one.']},
+no2:{f:'no',q:2,size:2,es:['No chiquito','Cancela una carta. Le gana a un No igual o más chico.'],en:['Tiny No','Cancels a card. Beats a No the same size or smaller.']},
+no3:{f:'no',q:2,size:3,es:['No normal','Cancela una carta. Le gana a un No igual o más chico.'],en:['Regular Size No','Cancels a card. Beats a No the same size or smaller.']},
+no4:{f:'no',q:2,size:4,es:['No más grande','Cancela una carta. Le gana a un No igual o más chico.'],en:['Bigger No','Cancels a card. Beats a No the same size or smaller.']},
+no5:{f:'no',q:2,size:5,es:['No grandotote','Un No supergrande. Le gana a todos los demás No.'],en:['Big Ass No','A super big No. Beats all the other sizes.']},
 nodame:{f:'no',q:2,size:3,es:['No, y dame una carta','Cancela la carta y le quitas otra al azar a quien la jugó.'],en:['No, and Give Me a Card','Cancels the card, and you take a random one from whoever played it.']},
 innegable:{f:'no',q:2,size:99,es:['No innegable','Nadie le gana. Contra otra cosa innegable: piedra, papel o tijera.'],en:['Undeniable No','Nothing beats it. Against something else undeniable: rock, paper, scissors.']}
 };
@@ -305,6 +332,7 @@ perdiste:()=>F('M0 256V222Q125 196 250 222V256Z',I,.25)+tree(44,240,1.15)+tree(2
 picadura:()=>F('M0 90Q40 100 48 150Q20 130 0 140ZM250 84Q214 100 204 150Q232 128 250 138ZM0 200Q34 200 46 250H0ZM250 196Q216 200 206 250H250Z','#1f8a4a',.75)+spot(125,170,78)+floor()+man(118,134,{f:'dead',legs:'walk',l:[-26,52,-20,76],r:[26,56,6,70],hat:O(11,-20,11,RD,3.5)+F('M8 -26q3 -3 6 -1',W)})+mosq(172,96,.72,-140),
 radiacion:()=>rays(125,170,.16)+`<g opacity=".8">${G(0,0,1,0,spot(125,170,76).replaceAll('var(--d)','#c8f04a'))}</g>`+floor()+man(76,132,{s:.92,f:'dead',legs:'stand',r:[24,48,40,60]})+man(188,136,{s:.88,f:'ooh',legs:'stand',l:[-24,48,-40,58]})+G(130,138,1.35,0,O(0,0,24,Y,4)+[0,120,240].map(a=>`<path d="M-5 -8L-11 -19A22 22 0 0 1 11 -19L5 -8A9 9 0 0 0 -5 -8Z" transform="rotate(${a})" fill="${I}"/>`).join('')+`<circle r="4.5" fill="${I}"/>`),
 veneno:()=>spot()+floor(82,247,44)+man(76,124,{f:'ooh',legs:'stand',l:[-24,54,-3,72],r:[28,44,56,50]})+G(172,168,1.25,0,P('M-11 -50H11V-26Q34 -18 34 8V42Q34 50 26 50H-26Q-34 50 -34 42V8Q-34 -18 -11 -26Z','#b08cff',5)+P('M-13 -60H13V-48H-13Z',BR,4)+F('M-34 10Q-16 2 0 10T34 10V42Q34 47 26 47H-26Q-34 47 -31 42Z','#7a3df0',.55)+P('M-22 -4H22V34H-22Z',W,3.5)+`<path d="M0 0Q-13 0 -13 12Q-13 19 -7 21V27H7V21Q13 19 13 12Q13 0 0 0Z" fill="${I}"/><circle cx="-5" cy="12" r="3.4" fill="#fff"/><circle cx="5" cy="12" r="3.4" fill="#fff"/>`),
+navidad:()=>spot()+floor()+G(196,238,.95,0,P('M-7 0V-18H7V0Z',BR)+P('M0 -128L-24 -92H-14L-36 -56H-22L-46 -16H46L22 -56H36L14 -92H24Z','#1f9e58',5)+O(-10,-76,5,RD,2.5)+O(12,-58,5,Y,2.5)+O(-16,-34,5,Y,2.5)+O(14,-30,5,RD,2.5)+spark(0,-134,1,Y))+man(88,124,{f:'grin',legs:'walk',l:[-28,50,-8,64],r:[28,46,40,62],hat:P('M-20 -12Q-14 -42 14 -40Q30 -36 32 -18Q22 -28 14 -26Q20 -18 20 -12Z',RD,4)+P('M-23 -14Q0 -22 23 -14L22 -6Q0 -13 -22 -6Z',W)+O(33,-15,5,W)})+G(112,194,1,-6,P('M-22 -16H22V20H-22Z',RD,5)+pen('M0 -16V20M-22 1H22',Y,5,.6)+pen('M0 -17Q-18 -32 -14 -18Q-8 -14 0 -17Q18 -32 14 -18Q8 -14 0 -17',Y,4,.5))+pen('M36 96V108M30 102H42M58 72V80M54 76H62M150 88V98M145 93H155M222 82V90M218 86H226',W,3,.3),
 cambio2:()=>spot()+[46,125,204].map((x,i)=>floor(x,247,28)+man(x,146,{s:.8,f:['ooh','flat','wavy'][i],legs:'stand',l:[-22,46,-34,50],r:[20,52,12,70]})+cardS(x-32,188,-10,.7)+cardS(x-25,186,6,.7)).join('')+arrow('M214 104H66',Y)+P('M72 82L36 104L72 126Z',Y,5),
 impuestos:()=>spot()+G(125,122,1,-4,P('M-66 -28H66V28H-66Z','#9fe39a',5)+`<circle r="18" fill="none" stroke="${I}" stroke-width="4"/><text y="10" font-size="28" text-anchor="middle" font-weight="900" font-family="'League Spartan',sans-serif" fill="${I}">$</text>`+L('M-54 -16V16M54 -16V16',I,4))+[52,198,125].map((x,i)=>floor(x,250,28)+man(x,i===2?170:160,{s:i===2?.62:.7,f:'angry',legs:'wide',l:[-28,54,-3,72],r:[28,54,3,72]})).join('')+L('M62 90L188 154',I,14)+L('M62 90L188 154',RD,8),
 no1:()=>noWord(6,172)+flip(140,288,1.05),
@@ -321,7 +349,7 @@ function cardHTML(k,o={}){
  const isNo=/^no\d$/.test(k),c=CARDS[k],f=FAM[c.f],t=c[lang];const long=t[0].length>19?' xl':t[0].length>10?' lg':'';
  const ic=`<svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><path d="${ICON[c.f]}" fill="${f.d}" fill-rule="evenodd"/></svg>`;
  const tag=o.act?'button':'div';
- return `<${tag} class="card f-${c.f}${isNo?' plain':''}${o.cls?' '+o.cls:''}" ${o.act?`data-act="${o.act}" data-id="${esc(o.id)}" aria-label="${esc(t[0]+(c.size&&c.size<99?' '+c.size:''))}"`:''} style="--c:${f.c};--d:${f.d};${o.style||''}"><span class="face"><svg class="art" viewBox="0 0 250 350" aria-hidden="true"><use href="#a-${k}"/></svg>${isNo?'':`<span class="ti${long}">${esc(t[0])}</span>`}${isNo?'':`<span class="ds"><span>${esc(t[1])}</span></span><span class="co">${ic}</span><span class="fm">${esc(f[lang])}</span>`}</span></${tag}>`;
+ return `<${tag} class="card f-${c.f}${isNo?' plain':''}${o.cls?' '+o.cls:''}" ${o.act?`data-act="${o.act}" data-id="${esc(o.id)}" aria-label="${esc(t[0])}"`:''} style="--c:${f.c};--d:${f.d};${o.style||''}"><span class="face"><svg class="art" viewBox="0 0 250 350" aria-hidden="true"><use href="#a-${k}"/></svg>${isNo?'':`<span class="ti${long}">${esc(t[0])}</span>`}${isNo?'':`<span class="ds"><span>${esc(t[1])}</span></span><span class="co">${ic}</span><span class="fm">${esc(f[lang])}</span>`}</span></${tag}>`;
 }
 function backHTML(o={}){
  return `<div class="card back${o.cls?' '+o.cls:''}" style="--c:#1b1430;--d:#000;${o.style||''}"><span class="face"><svg class="art" viewBox="0 0 250 350" aria-hidden="true"><use href="#a-back"/>${backText()}<use href="#a-back2"/></svg></span></div>`;
@@ -373,15 +401,15 @@ function artDefs(){return'<svg width="0" height="0" style="position:absolute" ar
 const MSG={
 es:{
 start:'Empieza {p}. Hay {n} cartas en la comida.',win:'¡{p} tenía el diamante y gana!',nowin:'Nadie tenía el diamante. ¡Ya valió!',
-play:'{p} juega {c}.',playOn:'{p} juega {c} contra {q}.',drew:'{p} sacó {c}.',miss:'{p} pierde un turno.',skipped:'{p} pierde este turno.',willMiss:'{p} pierde su siguiente turno.',
+play:'{p} juega {c}.',playOn:'{p} le tiró {c} a {q}.',drew:'{p} sacó {c}.',miss:'{p} pierde un turno.',skipped:'{p} pierde este turno.',willMiss:'{p} pierde su siguiente turno.',
 onTable:'{c} quedó en la mesa de {p}.',swept:'La Escoba barrió toda la mesa.',cured:'{p} se quitó sus maldiciones ({n}).',moved:'{p} movió {n} carta(s) de la mesa.',mined:'{p} buscó el diamante en la comida.',
 coalDalai:'El Carbón corrió al Dalai Lama.',coalGive:'{p} tenía más de 7 cartas y regaló {n}.',coalSafe:'{p} no tenía más de 7 cartas. Se salvó.',dalaiEnd:'Se acabó la paz: el Dalai Lama se fue.',pair:'La Mica y el Exhibicionista de {p} se cancelaron.',
 vaultOpen:'La Bóveda de {p} se abrió y su carta regresó a su mano.',cracked:'¡{p} abrió la bóveda de {q} y se llevó lo que había! ¿Será el de verdad?',crack0:'{p} abrió la bóveda de {q} y estaba vacía.',rVault:'Adentro de la bóveda había: {c}.',eNoVault:'Nadie más tiene una bóveda en la mesa.',eNoVaultQ:'{q} no tiene bóveda.',eLock:'Escoge la carta que guardas.',
-bugs:'{p} tiró {n} cartas y comió {n}.',left:'Todos pasaron sus cartas a la izquierda.',taxes:'Impuestos: todos tiraron sus cartas y comieron 4.',serumYes:'¡{p} tiene el diamante!',serumNo:'{p} no tiene el diamante.',
+bugs:'{p} tiró sus {n} cartas y saca otras {n}.',xmas:'¡Feliz Navidad! Todos le regalaron una carta al de su izquierda.',eXmas:'Tienes el diamante: ese es el que tienes que regalar.',left:'Todos pasaron sus cartas a la izquierda.',taxes:'Impuestos: todos tiraron sus cartas. Cada quien saca 4.',serumYes:'¡{p} tiene el diamante!',serumNo:'{p} no tiene el diamante.',
 ratYes:'Soplón: ¡{p} tiene el diamante!',ratNo:'Soplón: nadie tiene el diamante. Está en la comida.',stole:'{p} le robó {n} carta(s) a {q}.',stole0:'{q} no tenía qué robarle.',swapped:'{p} y {q} cambiaron todas sus cartas.',
 gaveDia:'{p} le dio un diamante a {q}. ¿Será el de verdad?',noDia:'{p} no tenía el diamante.',tossed:'{p} tiró {c}.',gave:'{p} le dio una carta a {q}.',hosp:'{p} se llevó a {q} al hospital.',
 bomb:'{p} voló {n} cartas de la comida.',bombDia:'¡La Bomba le dio al diamante! {p} lo va a esconder en la comida.',placed:'{p} escondió el diamante en la comida.',diaBack:'¡{p} tiró el diamante! Regresa a la comida, quién sabe dónde.',
-reused:'{p} sacó {c} de los descartes.',evtOn:'{p} le echa {c} a {q}.',spied:'{p} vio las cartas de {q}.',gossip:'{p} le contó un chisme a {q}.',no:'{p} dice {c} {n}',noTake:'{p} le quitó una carta a {q}.',cancel:'Se canceló {c}.',nothing:'No pasó nada.',
+reused:'{p} sacó {c} de los descartes.',evtOn:'{p} le echa {c} a {q}.',spied:'{p} vio las cartas de {q}.',gossip:'{p} le contó un chisme a {q}.',no:'{p} saca {c}.',noTake:'{p} le quitó una carta a {q}.',cancel:'Se canceló {c}.',nothing:'No pasó nada.',
 rps:'¡Piedra, papel o tijera entre {p} y {q}!',rpsTie:'{p} y {q} sacaron {x}. Otra vez.',rpsWin:'Gana {p}: {x} le gana a {y}.',auto:'Se tardó mucho: se escogió al azar por {p}.',skipT:'Se saltó el turno de {p}.',
 wLost:'Te perdiste. ¿Qué carta le das a {q}?',wRad:'Radiación. ¿A quién te llevas al hospital?',wHunger:'¿Qué carta descartas?',wPockets:'Bolsillos chiquitos: solo te caben 5 cartas. Escoge cuál tiras. Te sobran {n}.',wForced:'{p} te obliga a tirar una carta. ¿Cuál?',wReuse:'¿Qué carta quieres usar de los descartes?',wEvt:'{c}: ¿a quién se la echas?',wBomb:'¡La Bomba le dio al diamante! Escóndelo donde quieras.',wTell:'¡{q} tiene el diamante! ¿A quién le cuentas el chisme?',wDia2:'{p} quiere tu diamante. Tienes los dos. ¿Cuál le das?',wDiaF:'{p} quiere tu diamante, y solo tienes el falso.',
 rDrunk:'{p} se emborrachó y te dejó el diamante.',rMiner:'¡Encontraste el diamante! Ya está en tu mano.',rMiner0:'El diamante no está en la comida. Alguien lo tiene.',rXray:'Rayos X',rHand:'Las cartas de {q}',rGossip:'Chisme de {p}: ¡{q} tiene el diamante!',
@@ -389,37 +417,37 @@ eOut:'No estás en esta partida.',eTurn:'Todavía no te toca.',eGone:'Ya no tien
 },
 en:{
 start:'{p} goes first. There are {n} cards in the draw pile.',win:'{p} had the diamond and wins!',nowin:'Nobody had the diamond. The diamond is toast!',
-play:'{p} plays {c}.',playOn:'{p} plays {c} on {q}.',drew:'{p} drew {c}.',miss:'{p} loses a turn.',skipped:'{p} misses this turn.',willMiss:'{p} will miss their next turn.',
+play:'{p} plays {c}.',playOn:'{p} threw {c} at {q}.',drew:'{p} drew {c}.',miss:'{p} loses a turn.',skipped:'{p} misses this turn.',willMiss:'{p} will miss their next turn.',
 onTable:"{c} is on {p}'s table.",swept:'The Broomstick swept the whole table.',cured:'{p} got rid of {n} curse(s).',moved:'{p} moved {n} table card(s).',mined:'{p} dug through the draw pile for the diamond.',
 coalDalai:'The Coal kicked out the Dalai Lama.',coalGive:'{p} had more than 7 cards and gave away {n}.',coalSafe:"{p} didn't have more than 7 cards. Safe.",dalaiEnd:'Peace is over: the Dalai Lama left.',pair:"{p}'s Privacy Glass and Exhibitionist cancelled out.",
 vaultOpen:"{p}'s Vault opened and the card went back to their hand.",cracked:"{p} cracked {q}'s vault and took what was inside! Is it the real one?",crack0:"{p} cracked {q}'s vault and it was empty.",rVault:'Inside the vault: {c}.',eNoVault:'Nobody else has a vault on the table.',eNoVaultQ:"{q} doesn't have a vault.",eLock:'Pick the card you lock up.',
-bugs:'{p} threw out {n} cards and drew {n}.',left:'Everyone passed their cards to the left.',taxes:'Taxes: everyone threw out their cards and drew 4.',serumYes:'{p} has the diamond!',serumNo:"{p} doesn't have the diamond.",
+bugs:'{p} threw out all {n} cards and draws {n} more.',xmas:'Merry Christmas! Everyone gave a card to the player on their left.',eXmas:'You have the diamond, so that is the one you have to give.',left:'Everyone passed their cards to the left.',taxes:'Taxes: everyone threw out their cards. Each player draws 4.',serumYes:'{p} has the diamond!',serumNo:"{p} doesn't have the diamond.",
 ratYes:'The Rat says: {p} has the diamond!',ratNo:"The Rat says: nobody has the diamond. It's in the draw pile.",stole:'{p} stole {n} card(s) from {q}.',stole0:'{q} had nothing to steal.',swapped:'{p} and {q} swapped hands.',
 gaveDia:'{p} gave {q} a diamond. Is it the real one?',noDia:"{p} didn't have the diamond.",tossed:'{p} tossed {c}.',gave:'{p} gave a card to {q}.',hosp:'{p} took {q} along to the hospital.',
 bomb:'{p} blew up {n} cards from the draw pile.',bombDia:'The Bomb hit the diamond! {p} gets to hide it in the draw pile.',placed:'{p} hid the diamond in the draw pile.',diaBack:'{p} threw out the diamond! It goes back in the draw pile, who knows where.',
-reused:'{p} took {c} out of the discard pile.',evtOn:'{p} drops {c} on {q}.',spied:"{p} looked at {q}'s cards.",gossip:'{p} told {q} some gossip.',no:'{p} says {c} {n}',noTake:'{p} took a card from {q}.',cancel:'{c} got cancelled.',nothing:'Nothing happened.',
+reused:'{p} took {c} out of the discard pile.',evtOn:'{p} drops {c} on {q}.',spied:"{p} looked at {q}'s cards.",gossip:'{p} told {q} some gossip.',no:'{p} plays {c}.',noTake:'{p} took a card from {q}.',cancel:'{c} got cancelled.',nothing:'Nothing happened.',
 rps:'Rock, paper, scissors between {p} and {q}!',rpsTie:'{p} and {q} both threw {x}. Again.',rpsWin:'{p} wins: {x} beats {y}.',auto:'Took too long: picked at random for {p}.',skipT:"{p}'s turn was skipped.",
 wLost:"You're lost. Which card do you give {q}?",wRad:'Radiation. Who are you taking to the hospital?',wHunger:'Which card do you discard?',wPockets:'Tiny Pockets: you can only hold 5 cards. Pick one to toss. You have {n} too many.',wForced:'{p} is making you throw away a card. Which one?',wReuse:'Which card do you want to use from the discard pile?',wEvt:'{c}: who gets it?',wBomb:'The Bomb hit the diamond! Hide it wherever you want.',wTell:'{q} has the diamond! Who do you tell?',wDia2:'{p} wants your diamond. You have both. Which one do you hand over?',wDiaF:'{p} wants your diamond, and you only have the fake.',
 rDrunk:'{p} got drunk and left you the diamond.',rMiner:"You found the diamond! It's in your hand.",rMiner0:"The diamond isn't in the draw pile. Somebody has it.",rXray:'X-Ray',rHand:"{q}'s cards",rGossip:'Gossip from {p}: {q} has the diamond!',
 eOut:"You're not in this game.",eTurn:"It's not your turn yet.",eGone:"You don't have that card anymore.",eNoResp:'No cards are for when someone else plays a card.',eKeep:'This one stays in your hand.',eDalai:'The Dalai Lama is out: no attacks.',eEhh:"You have Sucker!: you can't steal the diamond.",eParole:"You're on parole: no stealing. Only the Pro Robber works.",ePick:'Pick a player.',eOther:'Pick another player.',eGem:'{q} has the Magic Gem.',ePick3:'Pick who you steal from.',eGive:'Pick the card you give them.',eToss:'Pick the card you toss.',ePay:'Pick {n} to discard.',eLate:"Too late, it's done.",eOnlyNo:'You can only answer with a No.',eSelf:"You can't answer yourself.",eSir:"You have Yes, Sir: you can't say no.",eSaySo:'They have Because I Say So: only the Undeniable No works.',eBigger:'That No is smaller. You need one the same size or bigger.',eSpy:"You can't look at those cards right now.",eStarted:'The game already started.',eFull:'The room is full.',eHost:'Only whoever made the room can do that.',eTwo:'You need at least 2 players.'
 }};
 const T={
-es:{tag:'Esconde el diamante. Miente. Roba. Di que no. Cuando se acabe la comida, gana quien lo tenga.',name:'Tu nombre',create:'Crear sala',code:'Código de la sala',join:'Entrar',local:'Jugar en un solo teléfono',resume:'Seguir la partida de este teléfono',rules:'Cómo se juega',deckT:'La baraja',deck:'Comida',disc:'Descartes',lastMine:'¡Última jugada! Después se acaba la partida.',lastTheirs:'Es la última jugada de la partida.',yourTurn:'¡Te toca!',turnOf:'Le toca a {p}',yourHint:'Toca una carta para jugarla.',plays:'Te quedan {n} jugadas.',theirHint:'Está escogiendo qué jugar.',end:'Terminar turno',play:'Jugar',close:'Cerrar',start:'Empezar',again:'Otra partida',lobby:'Volver a la sala',wait:'Esperando a los demás…',skip:'Apurar',log:'Lo que ha pasado',hand:'Tus cartas',exit:'Salir',exitQ:'¿Salirte de la partida?',yes:'Sí, salir',stay:'Quedarme',players:'Jugadores',you:'tú',host:'creó la sala',waitHost:'Esperando a que {p} empiece.',needMore:'Espera a que entre alguien más.',cardsN:'{n} cartas',card1:'1 carta',misses:'pierde turno',spy:'Ver cartas',copy:'Copiar invitación',copied:'Copiado. Mándalo por mensaje.',noCopy:'No se pudo copiar. Manda el código.',inviteTxt:'Vamos a jugar Diamante. Entra con el código {c}',
-plays2:'{p} juega',ti:'ti',on:'contra {q}',sayNo:'¿Dices que no?',pass:'Dejarlo pasar',passed:'Lo dejaste pasar.',noNo:'No tienes un No que le gane.',cancelled:'Ahorita está cancelada.',goes:'Ahorita sí pasa.',anyNo:'¿Alguien dice que no?',nobody:'Nadie, que pase',never:'Mejor no',secs:'{n} s',
+es:{tag:'Esconde el diamante. Miente. Roba. Di que no. Cuando se acabe la comida, gana quien lo tenga.',name:'Tu nombre',create:'Crear sala',code:'Código de la sala',join:'Entrar',local:'Jugar en un solo teléfono',resume:'Seguir la partida de este teléfono',rules:'Cómo se juega',deckT:'La baraja',deck:'Comida',disc:'Descartes',drawT:'Toma tu carta',drawH:'Toca la comida para sacar una carta.',drawN:'Te faltan {n} cartas por sacar.',drawO:'Está sacando cartas.',drawW:'Sacando cartas: {p}',evOk:'Ni modo',evW:'Le salió a {p}. Esperando…',peeked:'¡Alguien está viendo tus cartas!',giftT:'¡Es Navidad!',giftH:'Toca la carta que le regalas a {q}.',giftD:'Tienes el diamante. Se lo tienes que regalar a {q}.',giftIt:'Regalar esta',giftW:'Escogiendo regalo: {p}',seeT:'Toca a un jugador para ver sus cartas.',tossIt:'Tirar esta',giveIt:'Dar esta',tapHand:'Toca una carta de tu mano.',lastMine:'¡Última jugada! Después se acaba la partida.',lastTheirs:'Es la última jugada de la partida.',yourTurn:'¡Te toca!',turnOf:'Le toca a {p}',yourHint:'Toca una carta para jugarla.',plays:'Te quedan {n} jugadas.',theirHint:'Está escogiendo qué jugar.',end:'Terminar turno',play:'Jugar',close:'Cerrar',start:'Empezar',again:'Otra partida',lobby:'Volver a la sala',wait:'Esperando a los demás…',skip:'Apurar',log:'Lo que ha pasado',hand:'Tus cartas',exit:'Salir',exitQ:'¿Salirte de la partida?',yes:'Sí, salir',stay:'Quedarme',players:'Jugadores',you:'tú',host:'creó la sala',waitHost:'Esperando a que {p} empiece.',needMore:'Espera a que entre alguien más.',cardsN:'{n} cartas',card1:'1 carta',misses:'pierde turno',spy:'Ver cartas',copy:'Copiar invitación',copied:'Copiado. Mándalo por mensaje.',noCopy:'No se pudo copiar. Manda el código.',inviteTxt:'Vamos a jugar Diamante. Entra con el código {c}',
+plays2:'{p} juega',ti:'ti',youOn:'Le tiraste {c} a {q}.',youPlay:'Jugaste {c}.',vS:'Voz',vX:'Colgar',on:'contra {q}',sayNo:'¿Dices que no?',pass:'Dejarlo pasar',passed:'Lo dejaste pasar.',noNo:'No tienes un No que le gane.',cancelled:'Ahorita está cancelada.',goes:'Ahorita sí pasa.',anyNo:'¿Alguien dice que no?',nobody:'Nadie, que pase',never:'Mejor no',secs:'{n} s',
 choose:'Te toca escoger',waitFor:'Esperando a {p}',real:'Dar el de verdad',fake:'Dar el falso',none:'Decir que no lo tengo',me:'A mí',who:'¿A quién?',who3:'Toca a quién le robas. Son 3 cartas.',clear:'Borrar',lockQ:'¿Qué carta guardas en la bóveda?',giveQ:'¿Qué carta le das?',tossQ:'¿Qué carta tiras?',payQ:'Escoge {n} para descartar:',moveQ:'Mueve las cartas de la mesa:',empty:'No hay cartas en la mesa.',top:'Hasta arriba',mid:'En medio',bot:'Hasta abajo',under:'{n} cartas encima',hide:'Esconder aquí',rpsT:'¡Piedra, papel o tijera!',rock:'Piedra',paper:'Papel',scissors:'Tijera',over:'¡Gana {p}!',overS:'Tenía el diamante de verdad cuando se acabó la comida.',none2:'¡Ya valió el diamante!',none2S:'Nadie lo tenía cuando se acabó la comida.',hands:'Así acabaron',noCards:'sin cartas',
 passTo:'Pásale el teléfono a',iam:'Soy {p}',localH:'Escriban sus nombres. El teléfono les dice a quién pasárselo.',player:'Jugador {n}',add:'+ Jugador',conn:'Conectando…',noName:'Escribe tu nombre primero.',noCode:'Escribe el código.',noRoom:'No hay una sala con ese código.',lost:'Se perdió la conexión. Reconectando…',noSend:'No se pudo mandar. Revisa tu internet.',view:'Puedes mirar, pero para jugar aquí te tienen que invitar como Editor.',noNet:'No se pudo conectar para jugar en línea. En un solo teléfono sí se puede.',vIn:'Entrar a la voz',vMu:'Silenciarme',vUn:'Activar mi voz',vOut:'Salir de la voz',vN:'{n} en la voz',vNo:'Este navegador no deja usar el micrófono. Abre la página en Safari o Chrome.',vDenied:'No hay permiso para el micrófono. Permítelo en tu navegador, o abre la página en Safari o Chrome.',stayOn:'Quien creó la sala tiene que dejar la página abierta: su teléfono lleva la partida.',watching:'Estás mirando.',
 R:['En tu turno comes 1 carta y juegas 1. O terminas tu turno sin jugar.','Cuando alguien juega una carta, los demás la pueden cancelar con un No. Y a ese No le pueden contestar con otro No.','Las naranjas pasan en cuanto salen y nadie les puede decir que no.','Los poderes (azules) te los pones tú, y las maldiciones (verdes) se las pones a los demás. Se quedan en la mesa hasta que llega la Escoba. El Hospital también te quita las maldiciones.','Lo que guardas en una Bóveda sigue siendo tuyo: si es el Diamante, ganas. Los demás ladrones no la abren, solo el Ladrón profesional. Hay uno en toda la baraja.','Si alguien tira el diamante, avisa y lo regresa a la comida en un lugar al azar.','Quien saca la última carta todavía puede jugar una. Si la que sacó es naranja, primero pasa lo que diga. Después se acaba la partida y gana quien tenga el Diamante.'],
-PT:'Si juegas con las cartas físicas',PR:['Antes de repartir, saca todas las cartas naranjas. Nadie puede empezar con una en la mano.','Revuelve las demás y reparte 7 a cada quien.','Revuelve las naranjas con las que sobraron. Esa es la comida. Desde el primer turno ya te puede salir una naranja.'],NT:'Las cartas de No',NR:['Hay 5 tamaños. A un No le puedes contestar con otro igual o más grande. Uno más chico no le puede decir que no a uno más grande.','No, y dame una carta es del tamaño de en medio. Cancela la carta y le quitas otra al azar a quien la jugó.','El No innegable le gana a todos.','Si traes Por mis... en tu mesa, nadie te puede decir que no. Si te sacan el No innegable, es la fuerza imparable contra el objeto inamovible: piedra, papel o tijera.'],FD:{dia:'Uno solo es el de verdad.',tab:'Te los pones tú. Se quedan en la mesa.',cur:'Se las pones a los demás. Se quedan en la mesa.',help:'Te ayudan a ti.',atk:'Para molestar a los demás.',evt:'Pasan en cuanto salen. Nadie dice que no.',no:'Cancelan lo que jueguen los demás.'}},
-en:{tag:'Hide the diamond. Lie. Steal. Say no. When the draw pile runs out, whoever has it wins.',name:'Your name',create:'Create a room',code:'Room code',join:'Join',local:'Play on one phone',resume:"Continue this phone's game",rules:'How to play',deckT:'The deck',deck:'Draw pile',disc:'Discard',lastMine:"Last play! After this the game is over.",lastTheirs:'This is the last play of the game.',yourTurn:'Your turn!',turnOf:"{p}'s turn",yourHint:'Tap a card to play it.',plays:'You have {n} plays left.',theirHint:'Choosing what to play.',end:'End turn',play:'Play',close:'Close',start:'Start',again:'Play again',lobby:'Back to the room',wait:'Waiting for the others…',skip:'Hurry up',log:'What happened',hand:'Your cards',exit:'Leave',exitQ:'Leave the game?',yes:'Yes, leave',stay:'Stay',players:'Players',you:'you',host:'made the room',waitHost:'Waiting for {p} to start.',needMore:'Wait for someone else to join.',cardsN:'{n} cards',card1:'1 card',misses:'misses a turn',spy:'See cards',copy:'Copy invite',copied:'Copied. Send it in a message.',noCopy:"Couldn't copy. Send the code instead.",inviteTxt:"Let's play Diamante. Join with the code {c}",
-plays2:'{p} plays',ti:'you',on:'on {q}',sayNo:'Do you say no?',pass:'Let it happen',passed:'You let it happen.',noNo:"You don't have a No that beats it.",cancelled:"Right now it's cancelled.",goes:"Right now it's happening.",anyNo:'Does anyone say no?',nobody:'Nobody, go ahead',never:'Never mind',secs:'{n}s',
+PT:'Si juegas con las cartas físicas',PR:['Antes de repartir, saca todas las cartas naranjas. Nadie puede empezar con una en la mano.','Revuelve las demás y reparte 7 a cada quien.','Revuelve las naranjas con las que sobraron. Esa es la comida. Desde el primer turno ya te puede salir una naranja.'],NT:'Las cartas de No',NR:['Hay 5 tamaños: chiquitito, chiquito, normal, más grande y grandotote. A un No le puedes contestar con otro igual o más grande. Uno más chico no le puede decir que no a uno más grande.','No, y dame una carta es de tamaño normal. Cancela la carta y le quitas otra al azar a quien la jugó.','El No innegable le gana a todos.','Si traes Por mis... en tu mesa, nadie te puede decir que no. Si te sacan el No innegable, es la fuerza imparable contra el objeto inamovible: piedra, papel o tijera.'],FD:{dia:'Uno solo es el de verdad.',tab:'Te los pones tú. Se quedan en la mesa.',cur:'Se las pones a los demás. Se quedan en la mesa.',help:'Te ayudan a ti.',atk:'Para molestar a los demás.',evt:'Pasan en cuanto salen. Nadie dice que no.',no:'Cancelan lo que jueguen los demás.'}},
+en:{tag:'Hide the diamond. Lie. Steal. Say no. When the draw pile runs out, whoever has it wins.',name:'Your name',create:'Create a room',code:'Room code',join:'Join',local:'Play on one phone',resume:"Continue this phone's game",rules:'How to play',deckT:'The deck',deck:'Draw pile',disc:'Discard',drawT:'Draw your card',drawH:'Tap the draw pile to take a card.',drawN:'You have {n} cards left to draw.',drawO:'Drawing cards.',drawW:'Drawing cards: {p}',evOk:'Oh well',evW:'{p} drew this. Waiting…',peeked:'Someone is looking at your cards!',giftT:"It's Christmas!",giftH:'Tap the card you give to {q}.',giftD:'You have the diamond. You have to give it to {q}.',giftIt:'Give this one',giftW:'Picking a gift: {p}',seeT:'Tap a player to see their cards.',tossIt:'Toss this one',giveIt:'Give this one',tapHand:'Tap a card in your hand.',lastMine:"Last play! After this the game is over.",lastTheirs:'This is the last play of the game.',yourTurn:'Your turn!',turnOf:"{p}'s turn",yourHint:'Tap a card to play it.',plays:'You have {n} plays left.',theirHint:'Choosing what to play.',end:'End turn',play:'Play',close:'Close',start:'Start',again:'Play again',lobby:'Back to the room',wait:'Waiting for the others…',skip:'Hurry up',log:'What happened',hand:'Your cards',exit:'Leave',exitQ:'Leave the game?',yes:'Yes, leave',stay:'Stay',players:'Players',you:'you',host:'made the room',waitHost:'Waiting for {p} to start.',needMore:'Wait for someone else to join.',cardsN:'{n} cards',card1:'1 card',misses:'misses a turn',spy:'See cards',copy:'Copy invite',copied:'Copied. Send it in a message.',noCopy:"Couldn't copy. Send the code instead.",inviteTxt:"Let's play Diamante. Join with the code {c}",
+plays2:'{p} plays',ti:'you',youOn:'You threw {c} at {q}.',youPlay:'You played {c}.',vS:'Voice',vX:'Hang up',on:'on {q}',sayNo:'Do you say no?',pass:'Let it happen',passed:'You let it happen.',noNo:"You don't have a No that beats it.",cancelled:"Right now it's cancelled.",goes:"Right now it's happening.",anyNo:'Does anyone say no?',nobody:'Nobody, go ahead',never:'Never mind',secs:'{n}s',
 choose:'You have to choose',waitFor:'Waiting for {p}',real:'Give the real one',fake:'Give the fake',none:"Say I don't have it",me:'Me',who:'Who?',who3:"Tap who you steal from. It's 3 cards.",clear:'Clear',lockQ:'Which card do you lock in the vault?',giveQ:'Which card do you give them?',tossQ:'Which card do you toss?',payQ:'Pick {n} to discard:',moveQ:'Move the table cards:',empty:'There are no cards on the table.',top:'On top',mid:'In the middle',bot:'At the bottom',under:'{n} cards on top of it',hide:'Hide it here',rpsT:'Rock, paper, scissors!',rock:'Rock',paper:'Paper',scissors:'Scissors',over:'{p} wins!',overS:'They had the real diamond when the draw pile ran out.',none2:'The diamond is toast!',none2S:'Nobody had it when the draw pile ran out.',hands:'Final hands',noCards:'no cards',
 passTo:'Pass the phone to',iam:"I'm {p}",localH:'Type your names. The phone tells you who to pass it to.',player:'Player {n}',add:'+ Player',conn:'Connecting…',noName:'Type your name first.',noCode:'Type the code.',noRoom:"There's no room with that code.",lost:'Lost the connection. Reconnecting…',noSend:"Couldn't send. Check your internet.",view:'You can watch, but to play here you need to be invited as an Editor.',noNet:"Couldn't connect for online play. One-phone play still works.",vIn:'Join voice',vMu:'Mute me',vUn:'Unmute me',vOut:'Leave voice',vN:'{n} on voice',vNo:"This browser won't allow the microphone. Open the page in Safari or Chrome.",vDenied:'No microphone permission. Allow it in your browser, or open the page in Safari or Chrome.',stayOn:'Whoever made the room has to keep the page open: their phone runs the game.',watching:"You're watching.",
 R:['On your turn you draw 1 card and play 1. Or end your turn without playing.','When someone plays a card, the others can cancel it with a No. And that No can be answered with another No.','Orange cards happen the moment they come out, and nobody can say no.','Power-ups (blue) go on you, and curses (green) go on other players. They stay on the table until the Broomstick comes. The Hospital also takes the curses off you.',"Whatever you lock in a Vault is still yours: if it's the Diamond, you win. Regular robbers can't open it, only the Pro Robber can. There's just one in the whole deck.",'If someone throws out the diamond, they say so and it goes back in the draw pile at a random spot.','Whoever draws the last card still gets to play one. If the card they drew is orange, what it says happens first. Then the game is over and whoever has the Diamond wins.'],
-PT:'If you play with the physical cards',PR:['Before you deal, take out all the orange cards. Nobody can start with one in their hand.','Shuffle the rest and deal 7 to each player.','Shuffle the orange cards in with what is left. That is the draw pile. From the first turn on, you can draw an orange one.'],NT:'The No cards',NR:["There are 5 sizes. You can answer a No with one that's the same size or bigger. A smaller No can't say no to a bigger one.",'No, and Give Me a Card counts as the middle size. It cancels the card, and you take a random one from whoever played it.','The Undeniable No beats all of them.',"If you have Because I Say So on your table, nobody can say no to you. If they pull the Undeniable No, it's the unstoppable force against the unmovable object: rock, paper, scissors."],FD:{dia:'Only one is the real one.',tab:'You put them on yourself. They stay on the table.',cur:'You put them on other players. They stay on the table.',help:'They help you.',atk:'For bothering everyone else.',evt:'They happen the moment they come out. No saying no.',no:'They cancel what others play.'}}
+PT:'If you play with the physical cards',PR:['Before you deal, take out all the orange cards. Nobody can start with one in their hand.','Shuffle the rest and deal 7 to each player.','Shuffle the orange cards in with what is left. That is the draw pile. From the first turn on, you can draw an orange one.'],NT:'The No cards',NR:["There are 5 sizes: Tiniest, Tiny, Regular Size, Bigger and Big Ass. You can answer a No with one that's the same size or bigger. A smaller No can't say no to a bigger one.",'No, and Give Me a Card counts as a Regular Size No. It cancels the card, and you take a random one from whoever played it.','The Undeniable No beats all of them.',"If you have Because I Say So on your table, nobody can say no to you. If they pull the Undeniable No, it's the unstoppable force against the unmovable object: rock, paper, scissors."],FD:{dia:'Only one is the real one.',tab:'You put them on yourself. They stay on the table.',cur:'You put them on other players. They stay on the table.',help:'They help you.',atk:'For bothering everyone else.',evt:'They happen the moment they come out. No saying no.',no:'They cancel what others play.'}}
 };
 
 /* ===== ENGINE: the rules. Pure state in, state out. Messages are stored as keys so each phone shows its own language. ===== */
-const HAND=7,PER=25,RESP=8000,MAXP=8;
+const HAND=7,PER=25,RESP=8000,SEE=3200,EVT=9000,MAXP=8;
 let NOW=0;
 const rnd=n=>Math.floor(Math.random()*n);
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -435,10 +463,9 @@ const err=(k,o)=>({err:1,k,o:o||{}});
 function take(a,id){const i=a.findIndex(c=>c.id===id);return i<0?null:a.splice(i,1)[0]}
 function log(s,k,o){s.log.push({k,o:o||{}});if(s.log.length>40)s.log.splice(0,s.log.length-40)}
 function flash(s,k,o){s.flash={n:(s.flash?s.flash.n:0)+1,k,o:o||{}}}
-function show(s,c,p){s.showN=(s.showN||0)+1;s.shows.push({n:s.showN,c,p});if(s.shows.length>6)s.shows.shift()}
 function reveal(s,pid,k,o,list){const hands=(list||[]).map(p=>({name:p.name,cards:p.hand.map(c=>c.k)}));s.reveals[pid]={n:(s.reveals[pid]?s.reveals[pid].n:0)+1,k,o:o||{},hands}}
 const mkP=(id,name)=>({id,name:String(name||'?').slice(0,16),hand:[],table:[],skip:0});
-function newState(hostId,name,local){return{v:2,local:!!local,hostId,phase:'lobby',players:hostId?[mkP(hostId,name)]:[],deck:[],discard:[],turn:0,plays:0,log:[],queue:[],pending:null,prompt:null,rps:null,reveals:{},flash:null,shows:[],showN:0,err:null,winner:null,needStart:false,turnOver:false,actionDone:false,last:false,applied:[],game:0}}
+function newState(hostId,name,local){return{v:2,local:!!local,hostId,phase:'lobby',players:hostId?[mkP(hostId,name)]:[],deck:[],discard:[],turn:0,plays:0,log:[],queue:[],draws:[],pending:null,prompt:null,rps:null,reveals:{},flash:null,err:null,winner:null,needStart:false,turnOver:false,actionDone:false,last:false,applied:[],game:0}}
 /* 25 cards per player, always exactly one real diamond and one Coal, everything else in proportion */
 function deckList(n){
  const one=Object.keys(CARDS).filter(k=>CARDS[k].only),total=PER*n-one.length,ks=Object.keys(CARDS).filter(k=>!CARDS[k].only);
@@ -454,7 +481,7 @@ function startGame(s){
  const all=shuffle(deckList(s.players.length).map((k,i)=>({id:s.game+'_'+i,k})));
  const evts=all.filter(c=>C(c).f==='evt'),deal=all.filter(c=>C(c).f!=='evt');
  s.players.forEach(p=>{p.hand=deal.splice(0,HAND);p.table=[];p.skip=0;p.told=null});
- Object.assign(s,{deck:shuffle(deal.concat(evts)),discard:[],queue:[],pending:null,prompt:null,rps:null,reveals:{},winner:null,turnOver:false,actionDone:false,plays:0,phase:'play',needStart:true,last:false,log:[]});
+ Object.assign(s,{deck:shuffle(deal.concat(evts)),discard:[],queue:[],draws:[],event:null,gift:null,fx:[],pending:null,prompt:null,rps:null,reveals:{},winner:null,turnOver:false,actionDone:false,plays:0,phase:'play',needStart:true,last:false,log:[]});
  s.turn=rnd(s.players.length);
  log(s,'start',{p:cur(s).name,n:s.deck.length});settle(s);
 }
@@ -462,7 +489,7 @@ function startGame(s){
 const boxes=p=>p.table.filter(c=>c.box).map(c=>c.box);
 const hasDia=p=>p.hand.concat(boxes(p)).some(c=>c.k==='diamante');
 const holder=s=>s.players.find(hasDia);
-function endGame(s){const w=holder(s);s.phase='over';s.winner=w?w.id:null;s.prompt=s.pending=s.rps=null;log(s,w?'win':'nowin',{p:w&&w.name})}
+function endGame(s){const w=holder(s);s.phase='over';s.winner=w?w.id:null;s.prompt=s.pending=s.rps=s.event=s.gift=null;s.draws=[];log(s,w?'win':'nowin',{p:w&&w.name})}
 /* throwing a card away: the real diamond goes back into the draw pile at a random spot */
 function toss(s,p,c){
  if(!c)return;
@@ -471,13 +498,29 @@ function toss(s,p,c){
 }
 function drawN(s,p,n){
  for(let i=0;i<n&&s.deck.length;i++){
-  const c=s.deck.pop();
+  const c=s.deck.pop();fx(s,'deck',p.id,1);
   if(C(c).f==='evt')s.queue.push({card:c,pid:p.id});else p.hand.push(c);
  }
  if(!s.deck.length)s.last=true;
 }
+/* drawing by hand: the player taps the pile once per card. An orange card goes off before the next tap. */
+function owe(s,p,n,o){s.draws.push({pid:p.id,n,...o})}
+function drawOne(s,d){d.n--;s.drawAt=NOW;drawN(s,pl(s,d.pid),1)}
+/* what moved where, so every phone can show the cards flying */
+function fx(s,from,to,n,k){if(n>0){s.fx=(s.fx||[]).concat({i:(s.fxN=(s.fxN||0)+1),from,to,n,k:k||''}).slice(-24)}}
 function loseTurn(s,p){if(cur(s).id===p.id&&!s.needStart)s.turnOver=true;else p.skip++}
-function tossHand(s,p){const h=p.hand;p.hand=[];h.forEach(c=>toss(s,p,c));return h.length}
+function tossHand(s,p){const h=p.hand;p.hand=[];fx(s,p.id,'disc',h.length);h.forEach(c=>toss(s,p,c));return h.length}
+/* It's Christmas: everyone picks at once, then all the gifts move together. The diamond has to go. */
+const giftOwed=s=>s.players.filter(p=>p.hand.length&&!s.gift.picks[p.id]);
+function giftDone(s){
+ if(giftOwed(s).length)return;const g=s.gift.picks;s.gift=null;
+ s.players.map(p=>g[p.id]&&[p,leftOf(s,p.id),take(p.hand,g[p.id])]).filter(Boolean).forEach(([p,q,c])=>{q.hand.push(c);fx(s,p.id,q.id,1)});log(s,'xmas');
+}
+function giftPick(s,pid,id){
+ const p=s.gift&&pl(s,pid),c=p&&p.hand.find(x=>x.id===id);if(!c||s.gift.picks[pid])throw err('eTurn');
+ if(c.k!=='diamante'&&p.hand.some(x=>x.k==='diamante'))throw err('eXmas');
+ s.gift.picks[pid]=id;giftDone(s);
+}
 function runEvent(s,k,p){
  switch(k){
  case'carbon':
@@ -485,28 +528,42 @@ function runEvent(s,k,p){
   if(p.hand.length>7){
    loseTurn(s,p);const others=[];for(let q=leftOf(s,p.id);q.id!==p.id;q=leftOf(s,q.id))others.push(q);
    const give=shuffle(p.hand.filter(x=>x.k!=='diamante')).slice(0,Math.floor(p.hand.length/2));
-   give.forEach((x,i)=>{take(p.hand,x.id);others[i%others.length].hand.push(x)});log(s,'coalGive',{p:p.name,n:give.length});
+   give.forEach((x,i)=>{take(p.hand,x.id);others[i%others.length].hand.push(x);fx(s,p.id,others[i%others.length].id,1)});log(s,'coalGive',{p:p.name,n:give.length});
   }else log(s,'coalSafe',{p:p.name});break;
  case'pedo':{loseTurn(s,p);const d=p.hand.find(c=>c.k==='diamante');if(d){take(p.hand,d.id);const r=rightOf(s,p.id);r.hand.push(d);reveal(s,r.id,'rDrunk',{p:p.name})}log(s,'miss',{p:p.name});break}
- case'tplaga':{const n=tossHand(s,p);drawN(s,p,n);log(s,'bugs',{p:p.name,n});break}
+ case'tplaga':{const n=tossHand(s,p);owe(s,p,n,{hand:1});log(s,'bugs',{p:p.name,n});break}
  case'perdiste':loseTurn(s,p);log(s,'miss',{p:p.name});if(p.hand.length)s.prompt={kind:'give',pid:p.id,to:leftOf(s,p.id).id,since:NOW,k:'wLost',o:{q:leftOf(s,p.id).name}};break;
  case'picadura':loseTurn(s,p);log(s,'miss',{p:p.name});break;
  case'radiacion':loseTurn(s,p);s.prompt={kind:'pickp',pid:p.id,since:NOW,k:'wRad',o:{}};break;
  case'veneno':{const y=hasDia(p);log(s,y?'serumYes':'serumNo',{p:p.name});flash(s,y?'serumYes':'serumNo',{p:p.name});break}
- case'cambio2':{const h=s.players.map(p=>p.hand),n=h.length;s.players.forEach((p,i)=>p.hand=h[(i-1+n)%n]);log(s,'left');break}
- case'impuestos':{s.players.forEach(q=>tossHand(s,q));let q=p;do{drawN(s,q,4);q=leftOf(s,q.id)}while(q.id!==p.id);log(s,'taxes');break}
+ case'cambio2':{const h=s.players.map(p=>p.hand),n=h.length;s.players.forEach((p,i)=>{p.hand=h[(i-1+n)%n];fx(s,p.id,s.players[(i+1)%n].id,h[i].length)});log(s,'left');break}
+ case'navidad':s.gift={picks:{},since:NOW};giftDone(s);break;
+ case'impuestos':{s.draws=s.draws.filter(d=>!d.hand);s.players.forEach(q=>tossHand(s,q));let q=p;do{owe(s,q,4,{hand:1});q=leftOf(s,q.id)}while(q.id!==p.id);log(s,'taxes');break}
  }
 }
 /* Tiny Pockets: 5 cards at most. On your own turn you play first and toss at the end; any other time it is right away. */
 const tight=p=>p.hand.length>5&&has(p,'bolsillos');
 function trim(s,p){s.prompt={kind:'discard',pid:p.id,since:NOW,k:'wPockets',o:{n:p.hand.length-5}}}
+function runEv(s){const e=s.event;s.event=null;s.drawAt=NOW;runEvent(s,e.k,pl(s,e.pid));settle(s)}
 function settle(s){
  for(let g=0;g<1000;g++){
   if(s.phase==='over'||s.phase==='lobby')return;
   if(s.prompt){s.phase='prompt';return}
   if(s.rps){s.phase='rps';return}
+  if(s.gift){s.phase='gift';return}
   if(s.pending){s.phase='resp';return}
-  if(s.queue.length){const it=s.queue.shift(),p=pl(s,it.pid);s.discard.push(it.card);show(s,it.card.k,p.name);log(s,'drew',{p:p.name,c:it.card.k});runEvent(s,it.card.k,p);continue}
+  if(s.event){s.phase='event';return}
+  /* an orange card stops the table: everyone sees it, and it goes off when whoever drew it is ready */
+  if(s.queue.length){const it=s.queue.shift(),p=pl(s,it.pid);if(!it.reused){s.discard.push(it.card);log(s,'drew',{p:p.name,c:it.card.k})}s.event={k:it.card.k,pid:it.pid,since:NOW,deadline:NOW+EVT};continue}
+  if(s.draws.length){
+   if(s.turnOver)s.draws=s.draws.filter(d=>!d.turn);
+   const i=s.draws.findIndex(d=>d.n<=0||!s.deck.length);
+   if(i<0){if(!s.draws.length)continue;if(s.phase!=='draw')s.drawAt=NOW;s.phase='draw';return}
+   const d=s.draws.splice(i,1)[0],p=pl(s,d.pid);
+   if(d.then==='discard'&&p.hand.length)s.prompt={kind:'discard',pid:p.id,since:NOW,k:'wHunger',o:{}};
+   if(d.then==='steal')stealRandom(s,p,pl(s,d.to),1);
+   continue;
+  }
   {const p=s.players.find(p=>p!==cur(s)&&tight(p));if(p){trim(s,p);continue}}
   if(s.needStart){s.needStart=false;beginTurn(s);continue}
   if(s.actionDone){s.actionDone=false;s.plays--}
@@ -523,7 +580,7 @@ function settle(s){
 function beginTurn(s){
  const p=cur(s);p.told=null;
  if(p.skip>0){p.skip--;log(s,'skipped',{p:p.name});s.turnOver=true;return}
- s.plays=1;drawN(s,p,has(p,'tragon')?2:1);
+ s.plays=1;owe(s,p,has(p,'tragon')?2:1,{turn:1});
 }
 function cancelPair(s,p){if(has(p,'mica')&&has(p,'exhib')){const x=[p.table.find(c=>c.k==='mica'),p.table.find(c=>c.k==='exhib')];x.forEach(c=>{take(p.table,c.id);s.discard.push(c)});log(s,'pair',{p:p.name})}}
 const needsTarget=k=>!!(CARDS[k].tgt||CARDS[k].curse);
@@ -555,10 +612,15 @@ function play(s,pid,o){
  if(card.k==='cirujano')(o.pay||[]).forEach(id=>toss(s,p,take(p.hand,id)));
  const q=needsTarget(card.k)?pl(s,o.target):null;
  log(s,q?'playOn':'play',{p:p.name,c:card.k,q:q&&q.name});
- s.pending={card,by:pid,o,chain:[],passes:{},deadline:NOW+RESP};settlePass(s);settle(s);
+ s.pending={card,by:pid,o,chain:[],passes:{},deadline:NOW+RESP,minAt:NOW+SEE};settlePass(s);settle(s);
 }
 const ansBy=s=>{const P=s.pending;return P.chain.length?P.chain[P.chain.length-1].by:P.by};
-function settlePass(s){const P=s.pending;if(!P)return;const a=ansBy(s);if(s.players.every(p=>p.id===a||P.passes[p.id]||!p.hand.length))resolvePending(s)}
+/* only players holding a No that works get asked; everybody still gets a moment to see the play */
+const canNo=(s,p)=>p.hand.some(c=>!noErr(s,p.id,c));
+function settlePass(s){
+ const P=s.pending;if(!P)return;const a=ansBy(s);s.phase='resp';
+ if(s.local?s.players.every(p=>p.id===a||!p.hand.length):NOW>=P.minAt&&s.players.every(p=>p.id===a||P.passes[p.id]||!canNo(s,p)))resolvePending(s);
+}
 function noErr(s,pid,card){
  const P=s.pending,p=pl(s,pid);if(!P||s.phase!=='resp')return err('eLate');
  if(!p||!p.hand.some(c=>c.id===card.id))return err('eGone');
@@ -584,7 +646,7 @@ function respond(s,pid,id){
 function pushNo(s,pid,card,a){
  const P=s.pending,p=pl(s,pid),q=pl(s,a);P.chain.push({card,by:pid});log(s,'no',{p:p.name,c:card.k,n:C(card).size<99?C(card).size:''});
  if(card.k==='nodame'&&q.hand.length){const x=take(q.hand,q.hand[rnd(q.hand.length)].id);p.hand.push(x);log(s,'noTake',{p:p.name,q:q.name})}
- P.passes={};P.deadline=NOW+RESP;
+ P.passes={};P.deadline=NOW+RESP;P.minAt=NOW+2200;
  if(C(card).size>=99)resolvePending(s);else settlePass(s);
 }
 const BEATS={rock:'scissors',scissors:'paper',paper:'rock'};
@@ -602,25 +664,25 @@ function resolvePending(s){
 function stealRandom(s,a,t,n){
  if(!t||t.id===a.id)return;let got=0;
  for(;got<n;got++){const pool=t.hand.filter(c=>!(c.k==='diamante'&&has(a,'ehh')));if(!pool.length)break;a.hand.push(take(t.hand,pool[rnd(pool.length)].id))}
- log(s,got?'stole':'stole0',{p:a.name,q:t.name,n:got});
+ fx(s,t.id,a.id,got);log(s,got?'stole':'stole0',{p:a.name,q:t.name,n:got});
 }
 function askDiamond(s,a,t){
  const real=t.hand.find(c=>c.k==='diamante'),fake=t.hand.find(c=>c.k==='falso');
  if(fake)s.prompt={kind:'dia',pid:t.id,to:a.id,opts:real?['real','fake']:['fake','none'],since:NOW,k:real?'wDia2':'wDiaF',o:{p:a.name}};
- else if(real){a.hand.push(take(t.hand,real.id));log(s,'gaveDia',{p:t.name,q:a.name})}
+ else if(real){a.hand.push(take(t.hand,real.id));fx(s,t.id,a.id,1);log(s,'gaveDia',{p:t.name,q:a.name})}
  else log(s,'noDia',{p:t.name});
 }
 function effect(s,P){
  const a=pl(s,P.by),c=P.card,k=c.k,T=C(c),o=P.o,t=pl(s,o.target);
- if(T.f==='tab'||T.curse){const d=T.curse?t:a;d.table.push(c);log(s,'onTable',{p:d.name,c:k});cancelPair(s,d);return}
- s.discard.push(c);
+ if(T.f==='tab'||T.curse){const d=T.curse?t:a;d.table.push(c);fx(s,a.id,d.id,1,k);log(s,'onTable',{p:d.name,c:k});cancelPair(s,d);return}
+ s.discard.push(c);fx(s,a.id,'disc',1,k);
  switch(k){
  case'escoba':s.players.forEach(p=>{p.table.forEach(x=>{delete x.n;if(x.box){p.hand.push(x.box);delete x.box;log(s,'vaultOpen',{p:p.name})}});s.discard.push(...p.table);p.table=[]});log(s,'swept');break;
  case'hospital':{const b=a.table.filter(x=>C(x).curse);a.table=a.table.filter(x=>!C(x).curse);s.discard.push(...b);log(s,'cured',{p:a.name,n:b.length});break}
  case'cirujano':{let n=0;(o.moves||[]).forEach(m=>{const src=s.players.find(p=>p.table.some(x=>x.id===m.card&&!x.box)),dst=pl(s,m.to);if(src&&dst&&src!==dst){dst.table.push(take(src.table,m.card));n++}});s.players.forEach(p=>cancelPair(s,p));log(s,'moved',{p:a.name,n});break}
- case'cambio1':toss(s,a,take(a.hand,o.toss));drawN(s,a,1);break;
- case'combo':drawN(s,a,2);s.plays+=2;break;
- case'hambre':drawN(s,a,3);if(a.hand.length)s.prompt={kind:'discard',pid:a.id,since:NOW,k:'wHunger',o:{}};break;
+ case'cambio1':toss(s,a,take(a.hand,o.toss));owe(s,a,1);break;
+ case'combo':owe(s,a,2);s.plays+=2;break;
+ case'hambre':owe(s,a,3,{then:'discard'});break;
  case'minero':{const i=s.deck.findIndex(x=>x.k==='diamante');if(i>=0){a.hand.push(s.deck.splice(i,1)[0]);reveal(s,a.id,'rMiner');if(!s.deck.length)s.last=true}else reveal(s,a.id,'rMiner0');log(s,'mined',{p:a.name});break}
  case'rayos':reveal(s,a.id,'rXray',{},s.players.filter(p=>p.id!==a.id&&!has(p,'mica')));break;
  case'reusa':if(reusable(s).length)s.prompt={kind:'reuse',pid:a.id,since:NOW,k:'wReuse',o:{}};else log(s,'nothing');break;
@@ -630,14 +692,14 @@ function effect(s,P){
  case'soplon':{const h=holder(s);log(s,h?'ratYes':'ratNo',{p:h&&h.name});flash(s,h?'ratYes':'ratNo',{p:h&&h.name});break}
  case'rata':(o.picks||[]).forEach((id,i,A)=>{const n=i===A.length-1?3-i:1;stealRandom(s,a,pl(s,id),n)});break;
  case'chingue':stealRandom(s,a,t,2);break;
- case'marrano':drawN(s,a,2);stealRandom(s,a,t,1);break;
- case'viernes':{const h=a.hand;a.hand=t.hand;t.hand=h;log(s,'swapped',{p:a.name,q:t.name});break}
+ case'marrano':owe(s,a,2,{then:'steal',to:t.id});break;
+ case'viernes':{const h=a.hand;a.hand=t.hand;t.hand=h;fx(s,a.id,t.id,t.hand.length);fx(s,t.id,a.id,a.hand.length);log(s,'swapped',{p:a.name,q:t.name});break}
  case'descarta':if(t.hand.length)s.prompt={kind:'discard',pid:t.id,since:NOW,k:'wForced',o:{p:a.name}};break;
- case'bomba':{const b=s.deck.splice(Math.max(0,s.deck.length-5)),d=take(b,(b.find(x=>x.k==='diamante')||{}).id);s.discard.push(...b);log(s,'bomb',{p:a.name,n:b.length+(d?1:0)});
+ case'bomba':{const b=s.deck.splice(Math.max(0,s.deck.length-5)),d=take(b,(b.find(x=>x.k==='diamante')||{}).id);s.discard.push(...b);fx(s,'deck','disc',b.length);log(s,'bomb',{p:a.name,n:b.length+(d?1:0)});
   if(d){log(s,'bombDia',{p:a.name});flash(s,'bombDia',{p:a.name});if(s.deck.length){s.held=d;s.prompt={kind:'place',pid:a.id,since:NOW,k:'wBomb',o:{n:s.deck.length}}}else s.deck.push(d)}
   else if(!s.deck.length)s.last=true;break}
  case'banado':case'mosquito':t.skip++;log(s,'willMiss',{p:t.name});break;
- case'mplaga':{const n=tossHand(s,t);drawN(s,t,n);log(s,'bugs',{p:t.name,n});break}
+ case'mplaga':{const n=tossHand(s,t);owe(s,t,n,{hand:1});log(s,'bugs',{p:t.name,n});break}
  default:log(s,'nothing');
  }
 }
@@ -647,17 +709,17 @@ function answer(s,pid,ans){
  const r=s.prompt;if(!r||r.pid!==pid)throw err('eTurn');const p=pl(s,pid);
  if(r.kind==='dia'){
   if(!r.opts.includes(ans))throw err('ePick');const to=pl(s,r.to);
-  if(ans==='none')log(s,'noDia',{p:p.name});else{const x=p.hand.find(c=>c.k===(ans==='real'?'diamante':'falso'));to.hand.push(take(p.hand,x.id));log(s,'gaveDia',{p:p.name,q:to.name})}
- }else if(r.kind==='discard'){const x=take(p.hand,ans);if(!x)throw err('eGone');toss(s,p,x);if(x.k!=='diamante')log(s,'tossed',{p:p.name,c:x.k})}
- else if(r.kind==='give'){const x=take(p.hand,ans);if(!x)throw err('eGone');pl(s,r.to).hand.push(x);log(s,'gave',{p:p.name,q:pl(s,r.to).name})}
+  if(ans==='none')log(s,'noDia',{p:p.name});else{const x=p.hand.find(c=>c.k===(ans==='real'?'diamante':'falso'));to.hand.push(take(p.hand,x.id));fx(s,p.id,to.id,1);log(s,'gaveDia',{p:p.name,q:to.name})}
+ }else if(r.kind==='discard'){const x=take(p.hand,ans);if(!x)throw err('eGone');fx(s,p.id,'disc',1,x.k);toss(s,p,x);if(x.k!=='diamante')log(s,'tossed',{p:p.name,c:x.k})}
+ else if(r.kind==='give'){const x=take(p.hand,ans);if(!x)throw err('eGone');pl(s,r.to).hand.push(x);fx(s,p.id,r.to,1);log(s,'gave',{p:p.name,q:pl(s,r.to).name})}
  else if(r.kind==='pickp'){const q=pl(s,ans);if(!q||q.id===pid)throw err('eOther');q.skip++;log(s,'hosp',{p:p.name,q:q.name})}
  else if(r.kind==='tell'){const q=pl(s,ans);if(!q||!r.opts.includes(ans))throw err('ePick');reveal(s,q.id,'rGossip',{p:p.name,q:r.o.q});log(s,'gossip',{p:p.name,q:q.name})}
  else if(r.kind==='place'){const n=Math.max(0,Math.min(s.deck.length,+ans||0));s.deck.splice(s.deck.length-n,0,s.held);s.held=null;log(s,'placed',{p:p.name})}
  else if(r.kind==='reuse'){
   const x=reusable(s).find(c=>c.id===ans);if(!x)throw err('ePick');log(s,'reused',{p:p.name,c:x.k});
-  if(C(x).f==='evt'){if(C(x).glob){s.prompt=null;show(s,x.k,p.name);runEvent(s,x.k,p);settle(s);return}s.prompt={kind:'evt',pid,card:x.k,since:NOW,k:'wEvt',o:{c:x.k}};settle(s);return}
+  if(C(x).f==='evt'){if(C(x).glob){s.prompt=null;s.queue.push({card:x,pid,reused:1});settle(s);return}s.prompt={kind:'evt',pid,card:x.k,since:NOW,k:'wEvt',o:{c:x.k}};settle(s);return}
   take(s.discard,x.id);p.hand.push(x);s.plays++;
- }else if(r.kind==='evt'){const q=pl(s,ans);if(!q)throw err('ePick');s.prompt=null;show(s,r.card,q.name);log(s,'evtOn',{p:p.name,q:q.name,c:r.card});runEvent(s,r.card,q);settle(s);return}
+ }else if(r.kind==='evt'){const q=pl(s,ans);if(!q)throw err('ePick');s.prompt=null;log(s,'evtOn',{p:p.name,q:q.name,c:r.card});s.queue.push({card:{k:r.card},pid:q.id,reused:1});settle(s);return}
  s.prompt=null;settle(s);
 }
 function choices(s){
@@ -673,24 +735,34 @@ function canSpy(s,pid,qid){
 }
 function spy(s,pid,qid){
  const how=canSpy(s,pid,qid);if(!how)throw err('eSpy');const p=pl(s,pid),q=pl(s,qid);
- reveal(s,pid,'rHand',{q:q.name},[q]);log(s,'spied',{p:p.name,q:q.name});
+ reveal(s,pid,'rHand',{q:q.name},[q]);log(s,'spied',{p:p.name,q:q.name});s.peek={n:(s.peek?s.peek.n:0)+1,to:qid};
  const opts=s.players.filter(x=>x!==p&&x!==q).map(x=>x.id);
  if(how==='nosy'&&q.hand.some(c=>c.k==='diamante')&&p.told!==qid&&opts.length){p.told=qid;s.prompt={kind:'tell',pid,opts,since:NOW,k:'wTell',o:{q:q.name}};settle(s)}
 }
 function force(s){
- if(s.prompt){let c=choices(s);if(s.prompt.kind==='discard'&&c.length>1){const d=pl(s,s.prompt.pid).hand.find(x=>x.k==='diamante');if(d)c=c.filter(id=>id!==d.id)}log(s,'auto',{p:pl(s,s.prompt.pid).name});if(c.length)answer(s,s.prompt.pid,c[rnd(c.length)]);else{s.prompt=null;settle(s)}}
+ if(s.gift){giftOwed(s).forEach(p=>{const d=p.hand.find(c=>c.k==='diamante')||p.hand[rnd(p.hand.length)];if(s.gift)giftPick(s,p.id,d.id)});settle(s)}
+ else if(s.prompt){let c=choices(s);if(s.prompt.kind==='discard'&&c.length>1){const d=pl(s,s.prompt.pid).hand.find(x=>x.k==='diamante');if(d)c=c.filter(id=>id!==d.id)}log(s,'auto',{p:pl(s,s.prompt.pid).name});if(c.length)answer(s,s.prompt.pid,c[rnd(c.length)]);else{s.prompt=null;settle(s)}}
  else if(s.rps){const r=s.rps,k=Object.keys(BEATS);[r.a,r.b].forEach(id=>{if(!r.picks[id])r.picks[id]=k[rnd(3)]});rpsEval(s);settle(s)}
  else if(s.pending){resolvePending(s);settle(s)}
+ else if(s.phase==='event')runEv(s);
+ else if(s.phase==='draw'){drawOne(s,s.draws[0]);settle(s)}
  else if(s.phase==='play'){log(s,'skipT',{p:cur(s).name});s.turnOver=true;settle(s)}
 }
 function tick(s){
- if(s.phase==='resp'&&NOW>s.pending.deadline)force(s);
+ if(s.phase==='resp'){if(NOW>s.pending.deadline)force(s);else if(NOW>=s.pending.minAt){settlePass(s);settle(s)}}
+ else if(s.gift&&NOW-s.gift.since>30000)force(s);
+ else if(s.phase==='event'&&NOW>s.event.deadline)force(s);
+ else if(s.phase==='draw'&&!s.draws[0].turn&&NOW-s.drawAt>20000)force(s);
  else if(s.prompt&&NOW-s.prompt.since>60000)force(s);
  else if(s.rps&&NOW-s.rps.since>30000)force(s);
 }
 function applyMove(s,m){
  const pid=m.pid,d=m.data||{},host=s.local||pid===s.hostId;
+ s.draws=s.draws||[];
  try{switch(m.type){
+  case'draw':{const d=s.phase==='draw'&&s.draws.find(d=>d.pid===pid);if(!d)throw err('eTurn');drawOne(s,d);settle(s);break}
+  case'gift':giftPick(s,pid,d.card);settle(s);break;
+  case'ok':if(s.phase==='event'&&pid===s.event.pid)runEv(s);break;
   case'join':{const nm=String(d.name||'').trim().slice(0,16)||'?';const p=pl(s,pid);if(p){p.name=nm;break}if(s.phase!=='lobby')throw err('eStarted');if(s.players.length>=MAXP)throw err('eFull');s.players.push(mkP(pid,nm));break}
   case'start':if(!host)throw err('eHost');if(s.players.length<2)throw err('eTwo');if(s.phase!=='lobby'&&s.phase!=='over')break;startGame(s);break;
   case'lobby':if(host&&s.phase==='over')s.phase='lobby';break;
@@ -708,7 +780,7 @@ function applyMove(s,m){
 function viewFor(s,pid){
  const hide=a=>a.map((c,i)=>({id:'x'+i,k:'?'}));
  const shut=(c,mine)=>c.box&&!mine?{...c,box:{id:'x',k:'?'}}:c;
- return{...s,pending:s.pending&&{...s.pending,card:shut(s.pending.card,s.pending.by===pid)},applied:[],queue:[],held:null,deck:hide(s.deck),players:s.players.map(p=>p.id===pid||s.phase==='over'?p:{...p,hand:hide(p.hand),table:p.table.map(c=>shut(c))}),reveals:s.reveals[pid]?{[pid]:s.reveals[pid]}:{}};
+ return{...s,pending:s.pending&&{...s.pending,card:shut(s.pending.card,s.pending.by===pid)},gift:s.gift&&{since:s.gift.since,picks:Object.fromEntries(Object.keys(s.gift.picks).map(k=>[k,k===pid?s.gift.picks[k]:1]))},applied:[],queue:[],held:null,deck:hide(s.deck),players:s.players.map(p=>p.id===pid||s.phase==='over'?p:{...p,hand:hide(p.hand),table:p.table.map(c=>shut(c))}),reveals:s.reveals[pid]?{[pid]:s.reveals[pid]}:{}};
 }
 
 /* ===== APP: screens, and the three ways to play (shared page, phone to phone, one phone) ===== */
@@ -725,7 +797,7 @@ const msg=x=>{let s=fill(MSG[lang][x.k]||x.k,x.o);if(x.o&&x.o.n===1)s=lang==='es
 const PCOL=['#ff6f1a','#5b1fe8','#0b8a3c','#cf0a2c','#eaa31c','#ff7fc0','#2b6cff','#7a4a2a'];
 const AV={};const avatar=i=>AV[i%8]||(sd=101*(i%8+5),AV[i%8]=`<svg class="av" viewBox="-30 -30 60 60" style="--c:${PCOL[i%8]};background:${PCOL[i%8]}" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">${headLoop()}${face(['smile','evil','grin','angry','ooh','zen','drunk','flat'][i%8])}</svg>`);
 
-let mode='home',code='',S=null,local=null,view=null,lastView=null,respPid=null,ui={o:{}},toastT=null,popT=null,pops=[],seen={},clock=0;
+let mode='home',code='',S=null,local=null,view=null,lastView=null,respPid=null,ui={o:{},fresh:{},had:[]},toastT=null,seen={},clock=0;
 let net=null,netReady=false,canWrite=null,H=null,isHost=false;
 const onShared=()=>!!(window.claude&&window.claude.use);
 
@@ -784,13 +856,13 @@ function peerNet(){
  let peer=null,conns=new Map(),up=null,tk=null,retry=null,closed=false,got=false;
  const vox=new Map(),ros=()=>[...vox].map(([pid,v])=>({pid,...v}));
  const takeVox=(pid,v)=>{if(v&&v.on&&typeof v.peer==='string'&&H.players.some(p=>p.id===pid))vox.set(pid,{peer:v.peer.slice(0,80),mute:!!v.mute});else vox.delete(pid);push()};
- const push=()=>{H.sent=Date.now();store.set('dia.room',JSON.stringify({code,H}));for(const[c,pid]of conns)if(c.open)try{c.send({st:pid?viewFor(H,pid):viewFor(H,'-'),now:Date.now(),vox:ros()})}catch(e){}voRoster(ros());receive(viewFor(H,myId))};
+ const push=()=>{H.sent=Date.now();store.set('dia.room',JSON.stringify({code,H}));for(const[c,pid]of conns)if(c.open&&pid)try{c.send({st:viewFor(H,pid),now:Date.now(),vox:ros()})}catch(e){}voRoster(ros());receive(viewFor(H,myId))};
  const run=m=>{if(hostApply(m))push()};
  function host(){
   isHost=true;peer=new Peer(peerId(code),PEER);
   peer.on('connection',c=>{conns.set(c,null);
    c.on('data',m=>{if(!m||typeof m!=='object')return;if(m.type==='hi'){const id=String(m.pid||'');if(id===myId)return;for(const[k,v]of conns)if(v===id&&k!==c){conns.delete(k);k.close()}conns.set(c,id);if(pl(H,id)||H.phase==='lobby')run({pid:id,type:'join',data:{name:m.name}});else push();return}
-    const pid=conns.get(c);if(pid&&m.type==='vox'){takeVox(pid,m.data);return}if(pid&&['play','end','resp','ans','rps','spy'].includes(m.type))run({pid,type:m.type,data:m.data})});
+    const pid=conns.get(c);if(pid&&m.type==='vox'){takeVox(pid,m.data);return}if(pid&&['play','draw','ok','gift','end','resp','ans','rps','spy'].includes(m.type))run({pid,type:m.type,data:m.data})});
    const bye=()=>{const pid=conns.get(c);conns.delete(c);if(pid&&vox.has(pid)&&![...conns.values()].includes(pid)){vox.delete(pid);push()}};c.on('close',bye);c.on('error',bye)});
   peer.on('call',voIncoming);
   peer.on('disconnected',()=>{if(!closed)setTimeout(()=>{try{peer.reconnect()}catch(e){}},1500)});
@@ -855,6 +927,7 @@ setInterval(voSync,3000);
 setInterval(()=>{if(!vo.on)return;const now=Date.now(),who=new Set();
  for(const[k,m]of vo.lvl){m.a.getByteTimeDomainData(m.d);let x=0;for(const v of m.d)x+=(v-128)**2;if(Math.sqrt(x/m.d.length)>4)m.t=now;if(now-m.t<350){const r=k==='me'?{pid:myId}:vo.roster.find(r=>r.peer===k);if(r&&!(k==='me'&&vo.mute))who.add(r.pid)}}
  document.querySelectorAll('[data-pid]').forEach(e=>e.classList.toggle('talk',who.has(e.dataset.pid)))},150);
+const voiceMini=()=>!net||net.kind!=='peer'?'':vo.on?`<span class="row vm"><button class="s ${vo.mute?'w':''}" data-act="vmute" aria-label="${t(vo.mute?'vUn':'vMu')}">${mic(vo.mute)}</button><button class="w s" data-act="vleave">${t('vX')}</button></span>`:`<button class="w s vj" data-act="vjoin" aria-label="${t('vIn')}">${mic()}${t('vS')}</button>`;
 const mic=off=>`<svg class="mic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="8.5" y="2.500" width="7" height="12" rx="3.500" fill="currentColor"/><path d="M4.500 11.500C5 21 19 21 19.500 11.500M12 18.500V22"/>${off?'<path d="M3 3L21 21" stroke="#cf0a2c" stroke-width="3.4"/>':''}</svg>`;
 const micOf=pid=>{const r=vo.roster.find(x=>x.pid===pid);return r?mic(r.mute):''};
 function voiceBar(){
@@ -871,26 +944,44 @@ async function goOnline(create){
  if(!await(create?net.create():net.join())){leave();return}
  try{history.replaceState(null,'','#'+code)}catch(e){}
 }
-function leave(){if(net){net.close();net=null}mode='home';S=local=null;view=lastView=respPid=null;ui={o:{}};pops=[];clearTimeout(popT);popT=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}render()}
+function leave(){if(net){net.close();net=null}mode='home';S=local=null;view=lastView=respPid=null;ui={o:{},fresh:{},had:[]};try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}render()}
 
 /* ---- after every change ---- */
 const me=()=>local?view:myId;
 function after(){
  if(!S)return;const m=myId;
- if(!seen.on){seen={on:1,flash:S.flash?S.flash.n:0,err:S.err?S.err.n:0,show:S.showN,rev:{}};if(!local&&S.reveals[m])seen.rev[m]=S.reveals[m].n}
+ if(!seen.on){seen={on:1,flash:S.flash?S.flash.n:0,err:S.err?S.err.n:0,fx:S.fxN||0,peek:S.peek?S.peek.n:0,rev:{}};if(!local&&S.reveals[m])seen.rev[m]=S.reveals[m].n}
  if(S.phase==='play'||S.phase==='over')respPid=null;
- for(const x of S.shows)if(x.n>seen.show){seen.show=x.n;pops.push(x)}
  if(S.flash&&S.flash.n>seen.flash){seen.flash=S.flash.n;toast(msg(S.flash))}
+ if(S.peek&&S.peek.n>seen.peek){seen.peek=S.peek.n;if(!local&&S.peek.to===m)toast(t('peeked'))}
  if(S.err&&S.err.n>seen.err){seen.err=S.err.n;if(local||S.err.pid===m)toast(msg(S.err),true)}
  if(ui.card&&!S.players.some(p=>p.hand.some(c=>c.id===ui.card)))ui.card=null;
- if(!popT)nextPop();render();
+ {const p=pl(S,me()||''),ids=p?p.hand.map(c=>c.id):[],key=(me()||'')+S.game;if(ui.hk===key)for(const id of ids)if(!ui.had.includes(id))ui.fresh[id]=Date.now();if(ui.hk!==key)ui.fresh={};ui.hk=key;ui.had=ids}
+ const fly=(S.fx||[]).filter(x=>x.i>seen.fx);seen.fx=S.fxN||0;const at=fly.length?fly.map(x=>spots(x)):[];render();fly.forEach((x,i)=>flyCards(x,at[i]));
 }
-function nextPop(){clearTimeout(popT);popT=null;ui.pop=pops.shift()||null;if(ui.pop)popT=setTimeout(()=>{nextPop();render()},2600)}
+/* cards flying across the table */
+function spotOf(id){
+ const e=id==='deck'?document.querySelector('.deck .card'):id==='disc'?document.querySelector('.pile:not(.deck) .card,.none'):id===me()?$('mine'):[...document.querySelectorAll('.pl')].find(x=>x.dataset.pid===id);
+ const r=e&&e.getBoundingClientRect();if(!r||!r.width)return null;
+ return{x:Math.max(30,Math.min(innerWidth-30,r.left+r.width/2)),y:id===me()?innerHeight-90:r.top+r.height/2};
+}
+const spots=x=>[spotOf(x.from),spotOf(x.to)];
+function flyCards(x,old){
+ if(x.from==='deck'&&x.to===me()||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const mid={x:innerWidth/2,y:innerHeight*.36},a=spotOf(x.from)||old[0]||mid,b=spotOf(x.to)||old[1]||mid;
+ let box=$('fly');if(!box){box=document.createElement('div');box.id='fly';box.setAttribute('aria-hidden','true');document.body.appendChild(box)}
+ for(let i=0;i<Math.min(x.n,9);i++){
+  const e=document.createElement('div');e.innerHTML=x.k&&CARDS[x.k]?cardHTML(x.k):backHTML();box.appendChild(e);const j=()=>(Math.random()*2-1),tilt=j()*40;
+  const at=(p,s,r)=>`translate(${p.x-28}px,${p.y-39}px) rotate(${r}deg) scale(${s})`,m={x:(a.x+b.x)/2+j()*70,y:Math.min(a.y,b.y)+Math.abs(a.y-b.y)*.35-40+j()*30};
+  const an=e.animate([{transform:at(a,x.from===me()?1.5:.8,j()*20),opacity:1},{transform:at(m,1.25,tilt),opacity:1,offset:.5},{transform:at({x:b.x+j()*12,y:b.y+j()*12},.9,tilt*2),opacity:1,offset:.92},{transform:at(b,.9,tilt*2),opacity:0}],{duration:850,delay:i*110,easing:'cubic-bezier(.3,.1,.3,1)',fill:'both'});
+  an.onfinish=an.oncancel=()=>e.remove();
+ }
+}
 
 /* ---- screens ---- */
 let lastHTML='';
 function render(){
- if(local&&S)view=S.phase==='play'?cur(S).id:S.phase==='prompt'?S.prompt.pid:S.phase==='rps'?(S.rps.picks[S.rps.a]?S.rps.b:S.rps.a):S.phase==='resp'?respPid:null;
+ if(local&&S)view=S.phase==='play'?cur(S).id:S.phase==='draw'?S.draws[0].pid:S.phase==='event'?S.event.pid:S.phase==='gift'?giftOwed(S)[0].id:S.phase==='prompt'?S.prompt.pid:S.phase==='rps'?(S.rps.picks[S.rps.a]?S.rps.b:S.rps.a):S.phase==='resp'?respPid:null;
  const h=mode==='home'?home():mode==='setup'?setup():!S?`<main class="wrap"><h2>${t('conn')}</h2><div class="gap"><button class="w" data-act="leave">${t('exit')}</button></div></main>`:(S.phase==='lobby'?lobby():S.phase==='over'?over():game())+overlay();
  if(h===lastHTML)return;lastHTML=h;
  const keep={};document.querySelectorAll('[data-keep]').forEach(e=>keep[e.dataset.keep]=[e.scrollLeft,e.scrollTop]);
@@ -928,41 +1019,55 @@ function lobby(){
  <div class="gap">${mine?`<button data-act="start" ${n<2?'disabled':''}>${t('start')}</button>${n<2?`<p class="sm" style="margin-top:12px">${t('needMore')}</p>`:''}`:`<p>${esc(t('waitHost',{p:host?host.name:''}))}</p>`}</div>${net&&net.kind==='peer'?`<p class="sm mut" style="margin-top:12px">${t('stayOn')}</p>`:''}</section>${rules()}</main>`;
 }
 const vault=(c,mine)=>c.box&&mine?chip(c.k,1).replace('</button>',': '+esc(c.box.k==='?'?'?':CARDS[c.box.k][lang][0])+'</button>'):chip(c.k,1);
-const chip=(k,a)=>`<${a?'button':'span'} class="chip${CARDS[k].f==='help'?' y':''}" style="--c:${FAM[CARDS[k].f].c}" ${a?`data-act="zoom" data-id="${k}"`:''}>${esc(CARDS[k][lang][0])}${CARDS[k].size&&CARDS[k].size<99?' '+CARDS[k].size:''}</${a?'button':'span'}>`;
+const chip=(k,a)=>`<${a?'button':'span'} class="chip${CARDS[k].f==='help'?' y':''}" style="--c:${FAM[CARDS[k].f].c}" ${a?`data-act="zoom" data-id="${k}"`:''}>${esc(CARDS[k][lang][0])}</${a?'button':'span'}>`;
+/* a seat at the table: who it is, how many cards they hold, and every power-up and curse in front of them */
 function seat(p){
- const m=me(),on=cur(S).id===p.id,can=m&&canSpy(S,m,p.id),n=p.hand.length;
- return`<div class="pl${on?' on':''}" data-pid="${esc(p.id)}"><div class="row" style="flex-wrap:nowrap;gap:8px">${avatar(S.players.indexOf(p))}<div class="grow"><div class="nm">${esc(p.name)}</div><div class="ct">${p.id===m&&!local?t('you')+', ':''}${n===1?t('card1'):t('cardsN',{n})} ${micOf(p.id)}</div></div></div>${p.skip?`<div class="ct" style="margin-top:5px;font-weight:900">${t('misses')}${p.skip>1?' ×'+p.skip:''}</div>`:''}
- ${p.table.length?`<div class="chips">${p.table.map(c=>vault(c,p.id===m)).join('')}</div>`:''}${can?`<button class="w s" data-act="spy" data-id="${esc(p.id)}">${t('spy')}</button>`:''}</div>`;
+ const m=me(),mine=p.id===m,on=S.phase!=='over'&&cur(S).id===p.id,can=m&&canSpy(S,m,p.id),n=p.hand.length;
+ return`<div class="pl${on?' on':''}${mine?' self':''}" data-pid="${esc(p.id)}"><div class="id${can?' tap':''}" ${can?`data-act="spy" data-id="${esc(p.id)}" role="button" tabindex="0" aria-label="${t('spy')}: ${esc(p.name)}"`:''}>${avatar(S.players.indexOf(p))}<div class="grow"><div class="nm">${esc(p.name)}</div><div class="ct">${mine&&!local?t('you')+', ':''}${n===1?t('card1'):t('cardsN',{n})} ${micOf(p.id)}</div></div></div>${p.skip?`<div class="ct miss">${t('misses')}${p.skip>1?' ×'+p.skip:''}</div>`:''}
+ ${p.table.length?`<div class="front">${p.table.map(c=>`<button class="tc" data-act="zoom" data-id="${c.k}" style="--c:${FAM[CARDS[c.k].f].c};--d:${FAM[CARDS[c.k].f].d}"><svg viewBox="25 70 200 180" aria-hidden="true"><use href="#a-${c.k}" width="250" height="350"/></svg><span>${esc(CARDS[c.k][lang][0])}${mine&&c.box?': '+esc(c.box.k==='?'?'?':CARDS[c.box.k][lang][0]):''}</span></button>`).join('')}</div>`:''}${can?`<button class="w s" data-act="spy" data-id="${esc(p.id)}">${t('spy')}</button>`:''}</div>`;
 }
 function game(){
- const m=me(),p=pl(S,m),d=S.discard[S.discard.length-1],i=Math.max(0,S.players.findIndex(x=>x.id===m)),order=S.players.map((x,j)=>S.players[(i+j)%S.players.length]);
- const mineTurn=p&&S.phase==='play'&&cur(S).id===m,act=S.phase!=='play';
- return`<main class="wrap"><div class="row sp" style="margin-bottom:10px"><button class="w s" data-act="ask">${t('exit')}</button>${local?'':`<b style="font-size:20px;letter-spacing:.06em">${esc(code)}</b>`}${langBtn()}</div>${voiceBar()}
- <div class="pls" data-keep="pls">${order.map(seat).join('')}</div>
- <div class="mid${act?' act':''}"><div class="piles"><div class="pile">${backHTML()}<b>${S.deck.length}</b>${t('deck')}</div><div class="pile">${d?cardHTML(d.k,{act:'zoom',id:d.k}):'<div class="none"></div>'}<b>${S.discard.length}</b>${t('disc')}</div></div>
- <section class="box say" aria-live="polite">${say(m,p)}</section></div>
- ${p?`<h3 style="font-size:22px;margin-top:18px">${t('hand')}</h3><div class="hand play${mineTurn?'':' dim'}" data-keep="hand">${p.hand.map(c=>cardHTML(c.k,{act:'card',id:c.id})).join('')}</div>`:local?'':`<p class="gap">${t('watching')}</p>`}
+ const m=me(),p=pl(S,m),d=S.discard[S.discard.length-1],i=Math.max(0,S.players.findIndex(x=>x.id===m)),order=S.players.map((x,j)=>S.players[(i+j)%S.players.length]),others=p?order.slice(1):order;
+ const dr=S.phase==='draw'&&S.draws.some(d=>d.pid===m),mineTurn=p&&(S.phase==='play'&&cur(S).id===m||dr||S.phase==='prompt'&&S.prompt.pid===m||S.phase==='gift'&&!S.gift.picks[m]);
+ return`<main class="wrap table"><div class="row sp top"><button class="w s" data-act="ask">${t('exit')}</button>${voiceMini()}${local?'':`<b class="rc">${esc(code)}</b>`}${langBtn()}</div>
+ ${S.phase==='resp'?'':`<section class="box say" aria-live="polite">${say(m,p)}</section>`}
+ <section class="felt"><div class="seats s${others.length}">${others.map(seat).join('')}</div>
+ <div class="piles"><div class="pile deck${dr?' go':''}">${dr?`<button class="grab" data-act="draw" aria-label="${t('drawH')}">${backHTML()}</button>`:backHTML()}<b>${S.deck.length}</b>${t('deck')}</div><div class="pile">${d?cardHTML(d.k,{act:'zoom',id:d.k}):'<div class="none"></div>'}<b>${S.discard.length}</b>${t('disc')}</div></div>
+ ${p?seat(p):''}</section>
+ ${p?myHand(p,mineTurn):local?'':`<p class="gap">${t('watching')}</p>`}
  <details class="box gap" data-det="log" ${ui.log?'open':''}><summary>${t('log')}</summary><ol class="log">${S.log.slice(-25).reverse().map(l=>`<li>${esc(msg(l))}</li>`).join('')}</ol></details></main>`;
+}
+/* somebody plays a card: everyone sees who, what and against whom */
+function played(m,p){
+ const P=S.pending,by=pl(S,P.by),a=ansBy(S),ids=needsTarget(P.card.k)?[P.o.target]:P.card.k==='rata'?[...new Set(P.o.picks||[])]:[],who=ids.map(id=>pl(S,id)).filter(Boolean),names=who.map(q=>q.id===m&&!local?t('ti'):q.name).join(', ');
+ const line=by.id===m&&!local?t(who.length?'youOn':'youPlay',{c:P.card.k,q:names}):fill(MSG[lang][who.length?'playOn':'play'],{p:by.name,c:P.card.k,q:names});
+ let h=`<div class="duel">${avatar(S.players.indexOf(by))}${who.length?`<svg class="arr" viewBox="0 0 60 24" aria-hidden="true"><path d="M3 12H50M38 3L52 12L38 21" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>${who.map(q=>avatar(S.players.indexOf(q))).join('')}`:''}</div><h2>${esc(line)}</h2><div class="slam">${cardHTML(P.card.k)}</div>`;
+ if(P.chain.length)h+=`<div class="chips">${P.chain.map(x=>`<span class="chip" style="--c:${FAM.no.c}">${esc(pl(S,x.by).name)}: ${esc(CARDS[x.card.k][lang][0])}</span>`).join('')}</div><p><b>${t(P.chain.length%2?'cancelled':'goes')}</b></p>`;
+ h+='<div class="box">';
+ if(local)h+=p?nos(p,true):`<p><b>${t('anyNo')}</b></p><div class="opts">${S.players.filter(x=>x.id!==a).map(x=>`<button class="w" data-act="lresp" data-id="${esc(x.id)}">${esc(x.name)}</button>`).join('')}<button data-act="skip">${t('nobody')}</button></div>`;
+ else{const all=p&&a!==m?p.hand.filter(c=>C(c).f==='no'):[],can=all.some(c=>!noErr(S,m,c));h+=(can?(P.passes[m]?`<p>${t('passed')} ${t('wait')}</p>`:nos(p)):`${all.length?`<p>${esc(msg(noErr(S,m,all[0])))}</p>`:''}<p>${t('wait')}</p>`)+`<div class="bar"><i id="tm" data-end="${P.deadline}"></i></div>`}
+ return`<div class="pop play" role="dialog" style="--pc:${FAM[C(P.card).f].c}"><div>${h}</div></div></div>`;
+}
+/* your cards, held in a fan. Slide a finger across to look, let go to pick. */
+function myHand(p,on){
+ const n=p.hand.length,mid=(n-1)/2,now=Date.now(),turn=Math.min(6.5,46/Math.max(n,1));
+ return`<div class="mine${on?'':' dim'}" id="mine" role="group" aria-label="${t('hand')}" style="--n:${Math.max(1,n-1)}">${p.hand.map((c,i)=>{const o=i-mid,f=ui.fresh[c.id],age=f?now-f:9999;return cardHTML(c.k,{act:'card',id:c.id,cls:age<650?'fresh':'',style:`--o:${o};--y:${(o*o*turn*.42).toFixed(1)}px;--r:${(o*turn).toFixed(2)}deg;z-index:${i+1};${age<650?`animation-delay:-${age}ms;`:''}`})}).join('')}</div>`;
 }
 const hurry=()=>(local||S.hostId===myId)?`<div class="row"><button class="w s" data-act="skip">${t('skip')}</button></div>`:'';
 function say(m,p){
  const last=S.log[S.log.length-1];
  if(S.phase==='play'){const c=cur(S);
-  return c.id===m?`<h2>${t('yourTurn')}</h2><p>${S.last?`<b>${t('lastMine')}</b> `:''}${t('yourHint')}${S.plays>1?' '+t('plays',{n:S.plays}):''}</p><div class="row"><button class="w" data-act="end">${t('end')}</button></div>`
+  return c.id===m?`<h2>${t('yourTurn')}</h2><p>${S.last?`<b>${t('lastMine')}</b> `:''}${t('yourHint')}${S.players.some(q=>canSpy(S,m,q.id))?' '+t('seeT'):''}${S.plays>1?' '+t('plays',{n:S.plays}):''}</p><div class="row"><button class="w" data-act="end">${t('end')}</button></div>`
   :`<h2>${esc(t('turnOf',{p:c.name}))}</h2><p>${S.last?`<b>${t('lastTheirs')}</b> `:''}${last?esc(msg(last)):t('theirHint')}</p>${hurry()}`}
- if(S.phase==='resp'){
-  const P=S.pending,by=pl(S,P.by),q=needsTarget(P.card.k)&&pl(S,P.o.target),a=ansBy(S);
-  let h=`<div class="row" style="align-items:flex-start;flex-wrap:nowrap;margin:0">${cardHTML(P.card.k,{act:'zoom',id:P.card.k})}<div class="grow"><h2 style="font-size:25px">${esc(t('plays2',{p:by.name}))}</h2><p style="font-size:19px;font-weight:800;line-height:1.15">${esc(CARDS[P.card.k][lang][0])}${q?'<br>'+esc(t('on',{q:q.id===m?t('ti'):q.name})):''}</p>${P.chain.length?`<div class="chips" style="margin-top:8px">${P.chain.map(x=>`<span class="chip" style="--c:${FAM.no.c}">${esc(pl(S,x.by).name)}: ${esc(CARDS[x.card.k][lang][0])}${C(x.card).size<99?' '+C(x.card).size:''}</span>`).join('')}</div><p><b>${t(P.chain.length%2?'cancelled':'goes')}</b></p>`:''}</div></div>`;
-  if(local){if(p)h+=nos(p,true);else h+=`<p style="margin-top:12px">${t('anyNo')}</p><div class="opts">${S.players.filter(x=>x.id!==a).map(x=>`<button class="w" data-act="lresp" data-id="${esc(x.id)}">${esc(x.name)}</button>`).join('')}<button data-act="skip">${t('nobody')}</button></div>`;return h}
-  h+=`<div class="bar"><i id="tm" data-end="${P.deadline}"></i></div>`;
-  return h+(p&&a!==m?(P.passes[m]?`<p>${t('passed')}</p>`:nos(p)):`<p>${t('wait')}</p>`);
- }
+ if(S.phase==='draw'){const md=S.draws.filter(d=>d.pid===m),d=md[0]?{...md[0],n:md.reduce((a,x)=>a+x.n,0)}:S.draws[0],q=pl(S,d.pid),names=[...new Set(S.draws.map(x=>pl(S,x.pid).name))];return d.pid===m?`<h2>${t(d.turn?'yourTurn':'drawT')}</h2><p>${t('drawH')}${d.n>1?' '+t('drawN',{n:d.n}):''}</p>`:names.length>1?`<h2 style="font-size:25px">${esc(t('drawW',{p:names.join(', ')}))}</h2><p>${last?esc(msg(last)):''}</p>${hurry()}`:`<h2>${esc(t('turnOf',{p:cur(S).name}))}</h2><p>${esc(t('drawW',{p:q.name}))}</p><p>${last?esc(msg(last)):''}</p>${hurry()}`}
+ if(S.phase==='gift'){const owed=giftOwed(S),q=p&&leftOf(S,m).name;return owed.some(x=>x.id===m)?`<h2>${t('giftT')}</h2><p>${esc(t(p.hand.some(x=>x.k==='diamante')?'giftD':'giftH',{q}))}</p>`:`<h2>${t('giftT')}</h2><p>${esc(t('giftW',{p:owed.map(x=>x.name).join(', ')}))}</p>${hurry()}`}
+ if(S.phase==='event')return`<h2>${esc(pl(S,S.event.pid).name)}</h2><p>${esc(CARDS[S.event.k][lang][0])}</p>`
  if(S.phase==='rps'){const r=S.rps,x=esc(pl(S,r.a).name)+' vs '+esc(pl(S,r.b).name);return`<h2>${t('rpsT')}</h2><p>${x}</p>`+((m===r.a||m===r.b)&&!r.picks[m]?`<div class="row">${Object.keys(BEATS).map(k=>`<button data-act="rps" data-id="${k}">${t(k)}</button>`).join('')}</div>`:`<p>${t('wait')}</p>`+hurry())}
  const r=S.prompt;if(!r)return'';
  if(r.pid!==m)return`<h2>${esc(t('waitFor',{p:pl(S,r.pid).name}))}</h2><p>${last?esc(msg(last)):''}</p>${hurry()}`;
  let h=`<h2>${t('choose')}</h2><p>${esc(msg(r))}</p>`;const btn=(id,l,c='')=>`<button class="${c}" data-act="ans" data-id="${esc(id)}">${esc(l)}</button>`;
  if(r.kind==='dia')h+=`<div class="opts">${r.opts.map(o=>btn(o,t(o),o==='none'?'w':'')).join('')}</div>`;
- else if(r.kind==='discard'||r.kind==='give')h+=`<div class="hand sheethand" data-keep="ans">${p.hand.map(c=>cardHTML(c.k,{act:'ans',id:c.id})).join('')}</div>`;
+ else if(r.kind==='discard'||r.kind==='give')h+=`<p><b>${t('tapHand')}</b></p>`;
  else if(r.kind==='reuse')h+=`<div class="hand sheethand" data-keep="ans">${reusable(S).slice().reverse().map(c=>cardHTML(c.k,{act:'ans',id:c.id})).join('')}</div>`;
  else if(r.kind==='place'){const n=S.deck.length,v=ui.pos==null?Math.floor(n/2):Math.min(ui.pos,n);h+=`<div class="opts"><button class="w" data-act="pos" data-id="0">${t('top')}</button><button class="w" data-act="pos" data-id="${Math.floor(n/2)}">${t('mid')}</button><button class="w" data-act="pos" data-id="${n}">${t('bot')}</button></div><input id="pos" type="range" min="0" max="${n}" value="${v}" aria-label="${t('hide')}"><p id="posn"><b>${t('under',{n:v})}</b></p><div class="row"><button data-act="place">${t('hide')}</button></div>`}
  else h+=`<div class="opts">${S.players.filter(q=>r.kind==='evt'||(r.kind==='tell'?r.opts.includes(q.id):q.id!==m)).map(q=>btn(q.id,q.id===m?t('me'):q.name)).join('')}</div>`;
@@ -970,7 +1075,7 @@ function say(m,p){
 }
 function nos(p,loc){
  const all=p.hand.filter(c=>C(c).f==='no'),ok=all.filter(c=>!noErr(S,p.id,c));
- return`<p style="margin-top:12px"><b>${loc?esc(p.name)+': ':''}${t('sayNo')}</b></p><div class="opts">${ok.map(c=>`<button class="no" data-act="no" data-id="${esc(c.id)}">${esc(CARDS[c.k][lang][0])}${C(c).size<99?' '+C(c).size:''}</button>`).join('')}<button class="w" data-act="pass">${t(loc?'never':'pass')}</button></div>${ok.length?'':`<p class="sm">${esc(all.length?msg(noErr(S,p.id,all[0])):t('noNo'))}</p>`}`;
+ return`<p style="margin-top:12px"><b>${loc?esc(p.name)+': ':''}${t('sayNo')}</b></p><div class="opts">${ok.map(c=>`<button class="no" data-act="no" data-id="${esc(c.id)}">${esc(CARDS[c.k][lang][0])}</button>`).join('')}<button class="w" data-act="pass">${t(loc?'never':'pass')}</button></div>${ok.length?'':`<p class="sm">${esc(all.length?msg(noErr(S,p.id,all[0])):t('noNo'))}</p>`}`;
 }
 function over(){
  const w=pl(S,S.winner),mine=local||S.hostId===myId;
@@ -984,7 +1089,8 @@ function overlay(){
  if(rv&&rv.n>(seen.rev[m]||0)&&!(local&&view!==lastView))h+=`<div class="ov"><div class="box sheet"><h3>${esc(msg(rv))}</h3>${rv.hands.map(x=>`${rv.hands.length>1?`<p style="margin-top:14px;font-weight:900">${esc(x.name)}</p>`:''}<div class="hand sheethand" style="margin:0 -8px;padding:10px 8px">${x.cards.map(k=>cardHTML(k)).join('')||`<span class="sm">${t('noCards')}</span>`}</div>`).join('')}<div class="gap"><button data-act="seen">${t('close')}</button></div></div></div>`;
  h+=zoom();
  if(local&&view&&view!==lastView&&S.phase!=='over')h+=`<div class="curtain">${avatar(S.players.indexOf(p))}<p style="font-size:20px">${t('passTo')}</p><h2>${esc(p.name)}</h2><button data-act="iam">${esc(t('iam',{p:p.name}))}</button></div>`;
- if(ui.pop)h+=`<button class="pop" data-act="unpop"><span><h2>${esc(ui.pop.p)}</h2>${cardHTML(ui.pop.c)}</span></button>`;
+ if(S.phase==='resp')h+=played(m,p);
+ if(S.phase==='event'&&!(local&&view!==lastView)){const e=S.event,own=e.pid===m;h+=`<div class="pop" role="dialog"><div><h2>${esc(pl(S,e.pid).name)}</h2><div class="slam">${cardHTML(e.k)}</div>${own?`<button data-act="evok">${t('evOk')}</button>`:`<p>${esc(t('evW',{p:pl(S,e.pid).name}))}</p>${hurry()}`}${local?'':`<div class="bar"><i id="tm" data-len="${EVT}" data-end="${e.deadline}"></i></div>`}</div></div>`}
  if(ui.ask)h+=`<div class="ov"><div class="box sheet"><h3>${t('exitQ')}</h3><div class="row gap"><button class="w" data-act="unask">${t('stay')}</button><button class="no" data-act="leave">${t('yes')}</button></div></div></div>`;
  return h;
 }
@@ -1001,10 +1107,13 @@ function sheet(p,c){
   if(k==='cambio1'&&rest.length)h+=pick('toss',t('tossQ'));
   if(k==='cirujano'){const all=S.players.flatMap(q=>q.table.filter(x=>!x.box).map(x=>({x,q})));h+=`<p><b>${t('moveQ')}</b></p>`+(all.length?all.map(({x,q})=>`<div class="row" style="margin-top:8px;flex-wrap:nowrap"><span class="grow">${chip(x.k)}</span><select class="grow" id="mv${esc(x.id)}" data-mv="${esc(x.id)}" aria-label="${esc(CARDS[x.k][lang][0])}">${S.players.map(z=>`<option value="${esc(z.id)}" ${((o.moves||{})[x.id]||q.id)===z.id?'selected':''}>${esc(z.name)}</option>`).join('')}</select></div>`).join(''):`<p class="sm">${t('empty')}</p>`);if(rest.length)h+=pick('pay',t('payQ',{n:Math.min(2,rest.length)}),true)}
  }
+ const gf=S.phase==='gift'&&!S.gift.picks[p.id];if(gf){const q=leftOf(S,p.id).name,dd=p.hand.some(x=>x.k==='diamante'),ok=!dd||k==='diamante';return`<div class="ov"><div class="sheet">${cardHTML(k,{cls:'xx'})}<div class="box"><p>${esc(t(dd?'giftD':'giftH',{q}))}</p><div class="row gap">${ok?`<button data-act="gift" data-id="${esc(c.id)}">${t('giftIt')}</button>`:''}<button class="w" data-act="uncard">${t('close')}</button></div></div></div></div>`}
+ const pr=S.phase==='prompt'&&S.prompt.pid===p.id&&['discard','give'].includes(S.prompt.kind)?S.prompt.kind:'';
+ if(pr)return`<div class="ov" data-keep="ov"><div class="sheet">${cardHTML(k,{cls:'xx'})}<div class="box"><p>${esc(msg(S.prompt))}</p><div class="row gap"><button data-act="ans" data-id="${esc(c.id)}">${t(pr==='give'?'giveIt':'tossIt')}</button><button class="w" data-act="uncard">${t('close')}</button></div></div></div></div>`;
  const e=playErr(S,p.id,c,payload(c));
  return`<div class="ov" data-keep="ov"><div class="sheet">${cardHTML(k,{cls:'xx'})}<div class="box">${h}${e?`<p class="${h?'gap':''}">${esc(msg(e))}</p>`:''}<div class="row${h||e?' gap':''}">${base?`<button data-act="doplay" ${e?'disabled':''}>${t('play')}</button>`:''}<button class="w" data-act="uncard">${t('close')}</button></div></div></div></div>`;
 }
-function countdown(){const e=$('tm');if(e){const f=Math.max(0,Math.min(1,(+e.dataset.end+clock-Date.now())/RESP));e.style.transform=`scaleX(${f})`}}
+function countdown(){const e=$('tm');if(e){const f=Math.max(0,Math.min(1,(+e.dataset.end+clock-Date.now())/(+e.dataset.len||RESP)));e.style.transform=`scaleX(${f})`}}
 setInterval(countdown,200);
 
 /* ---- taps and typing ---- */
@@ -1031,7 +1140,7 @@ document.addEventListener('click',async e=>{
  case'copy':{const u=onShared()?'':'\n'+location.href.split('#')[0]+'#'+code;try{await navigator.clipboard.writeText(t('inviteTxt',{c:code})+u);toast(t('copied'))}catch(e){toast(t('noCopy'),true)}return}
  case'vjoin':voJoin();return;case'vmute':voMute();return;case'vleave':voLeave();return;
  case'start':send('start');return;case'again':lastView=null;send('start',{_as:'p0'});return;case'lobby':send('lobby');return;
- case'zoom':ui.zoom=id;break;case'unzoom':ui.zoom=null;break;case'unpop':nextPop();break;
+ case'zoom':ui.zoom=id;break;case'unzoom':ui.zoom=null;break;
  case'card':ui.card=id;ui.o={};break;case'uncard':ui.card=null;ui.o={};break;
  case'tgt':ui.o.target=id;break;case'p3':ui.o.picks=(ui.o.picks||[]).concat(id).slice(-3);break;case'p3x':ui.o.picks=[];break;
  case'doplay':{const p=pl(S,me()),c=p&&p.hand.find(x=>x.id===ui.card);if(!c)return;const d=payload(c);ui.card=null;ui.o={};render();send('play',d);return}
@@ -1039,13 +1148,25 @@ document.addEventListener('click',async e=>{
  case'no':{const as=respPid;respPid=null;send('resp',{card:id,_as:as});return}
  case'pass':if(local){respPid=null;lastView=null;break}send('resp',{});return;
  case'lresp':respPid=id;lastView=null;break;
- case'ans':send('ans',{ans:id});return;case'pos':ui.pos=+id;break;case'place':{const v=+$('pos').value;ui.pos=null;send('ans',{ans:v});return}
+ case'gift':ui.card=null;send('gift',{card:id});return;
+ case'draw':send('draw');return;case'evok':send('ok');return;
+ case'ans':ui.card=null;send('ans',{ans:id});return;case'pos':ui.pos=+id;break;case'place':{const v=+$('pos').value;ui.pos=null;send('ans',{ans:v});return}
  case'rps':send('rps',{pick:id});return;case'skip':respPid=null;send('skip');return;
  case'iam':lastView=view;break;
  case'seen':seen.rev[me()]=S.reveals[me()].n;break;
  }
  render();
 });
+
+/* slide across the fan: the card under the finger rises, letting go opens it */
+let slide=null;
+const under=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);return el&&el.closest('#mine .card')};
+const lift=el=>{document.querySelectorAll('#mine .lift').forEach(x=>x!==el&&x.classList.remove('lift'));if(el)el.classList.add('lift')};
+document.addEventListener('pointerdown',e=>{const el=e.target.closest&&e.target.closest('#mine .card');if(el){slide={x:e.clientX,moved:false};lift(el)}});
+document.addEventListener('pointermove',e=>{if(!slide)return;if(Math.abs(e.clientX-slide.x)>8)slide.moved=true;if(slide.moved){const el=under(e);if(el)lift(el)}});
+document.addEventListener('pointerup',e=>{if(!slide)return;const s=slide,el=document.querySelector('#mine .lift');slide=null;if(s.moved&&el){ui.card=el.dataset.id;ui.o={};ui.slid=Date.now();render()}else lift(null)});
+document.addEventListener('pointercancel',()=>{slide=null;lift(null)});
+document.addEventListener('click',e=>{if(ui.slid&&Date.now()-ui.slid<350){e.stopPropagation();e.preventDefault()}},true);
 
 /* ---- start ---- */
 {const h=(location.hash||'').slice(1).toUpperCase();if(/^[A-Z]{4}$/.test(h))ui.code=h}
